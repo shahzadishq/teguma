@@ -352,6 +352,7 @@ footer .fc .ico svg{width:19px;height:19px}
 .js .clipin{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s var(--ease)}
 .js .clipin.shown,.js .shown .clipin{clip-path:inset(0 -4% 0 0)}
 
+.hero .wrap>*,.show>*,.hist .wrap>*,.world .wrap>*,.certs .wrap>*,.faq .wrap>*,.cgrid>*,.bran>*{min-width:0}
 @media (max-width:1060px){
   .nav nav,.nav .tel{display:none}.burger{display:grid;place-items:center}
   .nav nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:2px solid var(--ink);padding:.5rem 1.25rem 1.2rem;margin:0}
@@ -368,6 +369,13 @@ footer .fc .ico svg{width:19px;height:19px}
 }
 @media (max-width:640px){
   body{font-size:17px}
+  h1,h2,h3,legend{hyphens:auto;overflow-wrap:break-word}
+  .hero h1{font-size:clamp(2.5rem,13vw,3.6rem)}
+  .statband strong{font-size:clamp(2rem,10vw,2.8rem)}.statband .s{padding-left:.8rem}.statband span{font-size:.88rem}
+  .stamp{right:6px;width:88px;height:88px}.stamp strong{font-size:1.4rem}.hero-media{margin-right:14px;box-shadow:14px 14px 0 var(--y)}
+  .prow h3{font-size:1.45rem}.bran h3{font-size:1.45rem}
+  .form{padding-inline:1.1rem}
+  .sonder .btn{width:100%;font-size:.9rem;padding-inline:1rem}.btn{white-space:normal;text-align:center}
   .head h2,.contact h2{font-size:2.3rem;overflow-wrap:break-word}.hist h2,.world h2,.certs h2,.faq h2{font-size:2.3rem}
   .nav .wrap{min-height:74px}.nav img.logo{height:40px}
   .hsteps{grid-template-columns:1fr;padding-top:0;padding-left:74px;gap:2.4rem}
@@ -381,6 +389,7 @@ footer .fc .ico svg{width:19px;height:19px}
   .fnav .btn{flex:1}
   .js .rv.rv-l{transform:translateX(-28px)}.js .rv.rv-r{transform:translateX(28px)}
 }
+@media (max-width:380px){.statband .wrap{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .rv[class]{opacity:1!important;transform:none!important}.js .clipin{clip-path:none}

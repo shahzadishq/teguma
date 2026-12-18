@@ -51,12 +51,14 @@ p{margin:0}
 .btn--dark:hover{background:#000;transform:translateY(-2px)}
 
 /* top bar + header */
-.top{background:var(--ink);color:#d8d8d4;font-size:.84rem}
-.top .wrap{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;flex-wrap:wrap}
-.top a{text-decoration:none}.top a:hover{color:var(--y)}
-.top span{display:inline-flex;gap:.5rem;align-items:center}
+.top{background:var(--ink);color:#d8d8d4;font-size:.86rem}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.55rem 0}
+.top a{text-decoration:none;transition:color .25s}.top a:hover{color:var(--y)}
+.top .ti{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;align-items:center}
+.top .ti a{display:inline-flex;align-items:center;gap:.5rem}
+.top svg{width:15px;height:15px;color:var(--y);flex:none}
+.top .lng{display:flex;align-items:center;gap:.3rem}
 .top .lng a{padding:0 .2rem;opacity:.6}.top .lng a.on{opacity:1;color:var(--y);font-weight:700}
-.top .mob{display:none}
 header.nav{position:sticky;top:0;z-index:100;background:rgba(239,237,231,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
 header.nav.is-stuck{box-shadow:0 10px 30px -18px rgba(0,0,0,.45)}
 .nav .wrap{display:flex;align-items:center;gap:1.5rem;min-height:96px;transition:min-height .3s var(--ease)}
@@ -396,6 +398,8 @@ footer .cl a,footer .cl b{font-weight:600;font-size:.98rem}
 .hero-dark .kicker::before{animation:growX .8s var(--ease) .5s both;transform-origin:left}
 @keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
+.contact .wrap>*,.about .wrap>*,.area .wrap>*,.certs .wrap>*,.faq .wrap>*,.opt,.opt label{min-width:0}
+@media (max-width:1180px){.contact .wrap{grid-template-columns:1fr}.sign{display:grid;grid-template-columns:1fr 1fr}.sign .stripe{grid-column:1/-1}.sign .in{display:contents}.sign .in>h3,.sign .in>.cl{padding:0 1.5rem}.sign .in>h3{padding-top:1.4rem}.sign-pic{grid-column:2;grid-row:2/5;margin:1.4rem 1.5rem 1.5rem 0;aspect-ratio:auto;min-height:260px}}
 @media (max-width:1020px){
   .nav nav{display:none}.burger{display:grid;place-items:center}
   .nav nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--concrete);border-bottom:1px solid var(--line);padding:.5rem 1.25rem 1.2rem;margin:0}
@@ -410,8 +414,12 @@ footer .cl a,footer .cl b{font-weight:600;font-size:.98rem}
 }
 @media (max-width:620px){
   body{font-size:18px}
-  .top .hide{display:none}.top .mob{display:inline-flex}
-  .top .wrap{justify-content:center;padding:.6rem 0;font-size:.9rem}
+  h1,h2,h3,.fq{hyphens:auto;overflow-wrap:break-word}
+  .sign{display:flex}.sign .in{display:flex}.sign .in>h3,.sign .in>.cl{padding:0}.sign-pic{margin:1.4rem 0 0;aspect-ratio:4/3}
+  .fcard,.sign .in{padding-inline:1.1rem}
+  .stat strong{font-size:2.1rem}.stat>span{font-size:.88rem}
+  .top .hide{display:none!important}
+  .top .wrap{justify-content:center;padding:.55rem 0}.top .ti{justify-content:center;gap:.3rem 1.2rem}.top{font-size:.84rem}
   .nav .wrap{min-height:80px}.nav img.logo{height:44px}header.nav.is-stuck img.logo{height:38px}
   .cards,.why,.opts,.grid2{grid-template-columns:1fr}
   .stats .wrap{grid-template-columns:1fr 1fr}.stat{padding:1.5rem .6rem}
@@ -435,8 +443,12 @@ footer .cl a,footer .cl b{font-weight:600;font-size:.98rem}
 
 <div class="top">
   <div class="wrap">
-    <span><a href="tel:+49394124203">☎ +49 (0) 3941 / 24203</a><span class="mob">&nbsp;·&nbsp;<a href="mailto:info@teguma.de">✉ E-Mail</a></span><span class="hide">&nbsp;·&nbsp;<a href="mailto:info@teguma.de">info@teguma.de</a>&nbsp;·&nbsp;Bleichstraße 2, 38820 Halberstadt</span></span>
-    <span class="lng hide"><a href="https://teguma.de/" class="on">DE</a><a href="https://teguma.de/en/">EN</a></span>
+    <div class="ti">
+      <a href="tel:+49394124203"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+49 (0) 3941 / 24203</span></a>
+      <a href="mailto:info@teguma.de"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>info@teguma.de</span></a>
+      <a class="hide" href="https://www.google.com/maps/search/?api=1&amp;query=Bleichstra%C3%9Fe+2,+38820+Halberstadt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Bleichstraße 2, 38820 Halberstadt</span></a>
+    </div>
+    <div class="lng hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><a href="https://teguma.de/" class="on">DE</a><a href="https://teguma.de/en/">EN</a></div>
   </div>
 </div>
 
