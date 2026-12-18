@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Teguma GmbH – Gummiprodukte nach Maß aus Halberstadt | Design 6</title>
+<meta name="description" content="Teguma GmbH aus Halberstadt: Gummiformteile, Dichtungen, Gummiplatten, Gummigewebe und Besenschläuche – zertifiziert nach ISO 9001:2015, seit 1854." />
+<meta name="theme-color" content="#FFCC01" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="https://teguma.de/wp-content/uploads/2026/03/teguma-2.png" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --y:#FFCC01; --y-d:#E0B000; --y-l:#fff6cf; --ink:#0C0D0E; --ink-2:#1b1e21; --paper:#f6f5f1; --paper-2:#ebe8e0; --white:#fff; --grey:#50555a; --line:#dcd8ce; --red:#b3261e;
+  --fh:"Barlow Condensed","Arial Narrow",sans-serif; --ff:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.22,.7,.2,1); --r:6px; --wrap:1200px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--ff);font-size:18px;line-height:1.7;color:var(--ink);background:var(--paper);overflow-x:hidden}
+img{max-width:100%;display:block}
+main,footer{overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--fh);font-weight:800;line-height:1;margin:0;text-transform:uppercase;letter-spacing:.005em}
+p{margin:0}
+.wrap{width:min(var(--wrap),100% - 2.5rem);margin-inline:auto}
+:focus-visible{outline:3px solid var(--y-d);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--y);color:var(--ink);padding:.8rem 1.2rem;z-index:200;font-weight:700}
+.skip:focus{left:1rem;top:1rem}
+.progress{position:fixed;inset:0 0 auto 0;height:4px;z-index:120}
+.progress i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+
+/* buttons – eckig */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:56px;padding:.85rem 1.6rem;border:2px solid var(--ink);border-radius:var(--r);font:inherit;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .35s var(--ease),border-color .35s}
+.btn svg{width:20px;height:20px;flex:none;transition:transform .35s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn:hover svg{transform:translateX(4px)}
+.btn--y{background:var(--y);border-color:var(--y)}.btn--y::before{background:var(--ink)}.btn--y:hover{color:#fff;border-color:var(--ink)}
+.btn--k{background:var(--ink);color:#fff}.btn--k::before{background:var(--y)}.btn--k:hover{color:var(--ink);border-color:var(--y)}
+.btn--o{background:transparent}.btn--o::before{background:var(--ink)}.btn--o:hover{color:#fff}
+.btn--ol{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}.btn--ol::before{background:#fff}.btn--ol:hover{color:var(--ink);border-color:#fff}
+
+/* header */
+header.nav{position:sticky;top:0;z-index:100;background:rgba(246,245,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .3s}
+header.nav.is-stuck{box-shadow:0 10px 30px -20px rgba(0,0,0,.4)}
+header.nav.is-hidden{transform:translateY(-100%)}
+.nav .wrap{display:flex;align-items:center;gap:1.6rem;min-height:84px}
+.nav img.logo{height:46px;width:auto}
+.nav nav{margin-left:auto;display:flex;gap:.3rem;align-items:center}
+.nav nav a{text-decoration:none;font-weight:600;font-size:.96rem;padding:.45rem .8rem;border-radius:var(--r);transition:background-color .25s}
+.nav nav a:not(.btn):hover{background:var(--y)}
+.nav nav .btn{margin-left:.6rem;min-height:46px;padding:.5rem 1.2rem}
+.nav .tel{font-weight:700;text-decoration:none;font-size:.95rem;display:flex;gap:.5rem;align-items:center;border-left:1px solid var(--line);padding-left:1.4rem}
+.nav .tel svg{width:18px;height:18px}
+.burger{display:none;margin-left:auto;background:var(--y);color:var(--ink);border:0;border-radius:var(--r);width:54px;height:54px;cursor:pointer}
+.burger svg{width:26px;height:26px}
+
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow b{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 .4rem;background:var(--ink);color:var(--y);font-family:var(--fh);font-size:.95rem;letter-spacing:.04em;border-radius:3px}
+.dark .eyebrow b{background:var(--y);color:var(--ink)}
+section{padding:clamp(4rem,8vw,7rem) 0;position:relative}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+.head h2{font-size:clamp(2.6rem,6vw,4.6rem);margin-top:1rem;max-width:16ch}
+.head p{max-width:42ch;color:var(--grey);font-size:1.08rem}
+.dark{background:var(--ink);color:#fff}
+.dark .head p{color:#bcbcb6}
+.hl{background:linear-gradient(var(--y),var(--y)) 0 88%/0 38% no-repeat;transition:background-size 1.1s var(--ease) .3s;padding:0 .08em}
+.hl.on,.no-js .hl{background-size:100% 38%}
+.dark .hl{background:none;color:var(--y)}
+
+/* hero: hell, geteilt, Kachel-Rückbau */
+.hero{padding:clamp(2.5rem,5vw,4.5rem) 0 clamp(3rem,6vw,5rem);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(var(--paper-2) 1px,transparent 1px) 0 0/100% 56px,
+  linear-gradient(90deg,var(--paper-2) 1px,transparent 1px) 0 0/56px 100%;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 30% 40%,#000 30%,transparent 75%);animation:gridmove 36s linear infinite}
+@keyframes gridmove{to{background-position:56px 56px,56px 56px}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero h1{font-size:clamp(3rem,7.4vw,6.4rem);margin:1.2rem 0 1.4rem;line-height:.92}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:inline-block;animation:up 1s var(--ease) both}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}
+.hero .lead{font-size:1.18rem;color:var(--grey);max-width:48ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.fu{animation:fadeUp .9s var(--ease) both;animation-delay:var(--fd,0s)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.trustrow{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:2.4rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.trustrow div{display:flex;gap:.7rem;align-items:center;font-size:.92rem;font-weight:600;line-height:1.3}
+.trustrow svg{width:30px;height:30px;color:var(--y-d);flex:none}
+.trustrow small{display:block;font-weight:500;color:var(--grey);font-size:.8rem}
+.hero-media{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--ink);box-shadow:24px 24px 0 var(--y)}
+.hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 2.4s var(--ease)}
+.hero.is-on .hero-media img{transform:scale(1)}
+.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(8,1fr);pointer-events:none}
+.tiles b{background:var(--ink-2);border:1px solid #0a0b0c;transition:transform 1s var(--ease),opacity .9s}
+.tiles b:nth-child(3n){background:#262a2e}.tiles b:nth-child(7n){background:var(--y)}
+.hero.is-on .tiles b{transform:translateY(46px) rotate(var(--rot,4deg));opacity:0}
+.stamp{position:absolute;right:-14px;top:24px;width:118px;height:118px;border-radius:50%;background:var(--ink);color:var(--y);display:grid;place-items:center;z-index:2}
+.stamp svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.stamp strong{font-family:var(--fh);font-size:2rem;line-height:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-tag{position:absolute;left:1rem;bottom:1rem;right:1rem;background:rgba(12,13,14,.86);backdrop-filter:blur(6px);color:#fff;border-radius:var(--r);padding:.75rem 1rem;font-size:.9rem;display:flex;gap:.7rem;align-items:center;z-index:2}
+.hero-tag i{width:11px;height:11px;border-radius:50%;background:var(--y);flex:none;animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,204,1,.6)}70%{box-shadow:0 0 0 12px rgba(255,204,1,0)}100%{box-shadow:0 0 0 0 rgba(255,204,1,0)}}
+
+/* ticker */
+.ticker{background:var(--ink);color:#fff;overflow:hidden;padding:1rem 0;border-block:4px solid var(--y)}
+.ticker .tr{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker span{font-family:var(--fh);font-weight:700;font-size:1.6rem;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;display:flex;align-items:center}
+.ticker span i{display:inline-block;width:14px;height:14px;border:3px solid var(--y);border-radius:50%;margin:0 1.6rem}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* stats gelb */
+.statband{background:var(--y);padding:clamp(2.5rem,5vw,3.5rem) 0}
+.statband .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.statband .s{border-left:3px solid var(--ink);padding-left:1.1rem}
+.statband strong{display:block;font-family:var(--fh);font-weight:800;font-size:clamp(2.8rem,5.5vw,4.4rem);line-height:1}
+.statband .s>span{font-weight:600;font-size:.98rem}
+
+/* produkt-index */
+.plist{border-top:2px solid var(--ink);position:relative}
+.prow{position:relative;display:grid;grid-template-columns:90px 1.1fr 1.3fr auto;gap:1.5rem;align-items:center;padding:1.6rem 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .4s var(--ease)}
+.prow::before{content:"";position:absolute;inset:0;background:var(--y);transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease);z-index:-1}
+.prow:hover{padding-inline:1.2rem}
+.prow:hover::before{transform:scaleY(1)}
+.prow .n{font-family:var(--fh);font-size:1.4rem;font-weight:700;color:var(--grey)}
+.prow h3{font-size:clamp(1.7rem,3.2vw,2.5rem)}
+.prow p{color:var(--grey);font-size:1rem;line-height:1.55}
+.prow:hover p,.prow:hover .n{color:var(--ink)}
+.prow .acts{display:flex;gap:.5rem}
+.prow .acts a{width:52px;height:52px;border:2px solid var(--ink);border-radius:var(--r);display:grid;place-items:center;transition:background-color .25s,color .25s}
+.prow .acts a:hover{background:var(--ink);color:var(--y)}
+.prow .acts svg{width:20px;height:20px}
+.prow .thumb{display:none}
+.peek{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;pointer-events:none;z-index:60;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-6deg);transition:opacity .3s,transform .45s var(--ease);box-shadow:0 30px 60px -25px rgba(0,0,0,.6);border:4px solid var(--ink)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.peek img{width:100%;height:100%;object-fit:cover}
+.sonder{margin-top:2.4rem;display:flex;gap:1rem 2rem;flex-wrap:wrap;align-items:center;justify-content:space-between;border:2px dashed var(--ink);border-radius:var(--r);padding:1.4rem 1.6rem}
+.sonder h3{font-size:clamp(1.5rem,2.8vw,2rem)}
+.sonder p{color:var(--grey);font-size:1rem}
+
+/* historie: vorher/nachher */
+.hist .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.ba{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;cursor:ew-resize;user-select:none;touch-action:pan-y;background:var(--ink-2);--x:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .old{clip-path:inset(0 calc(100% - var(--x)) 0 0);filter:sepia(.35)}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:var(--y)}
+.ba .knob{position:absolute;top:50%;left:var(--x);width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}
+.ba .knob svg{width:26px;height:26px}
+.ba .tg{position:absolute;top:1rem;background:var(--ink);color:var(--y);font-family:var(--fh);font-weight:700;font-size:1.2rem;padding:.15rem .7rem;border-radius:3px}
+.ba .t1{left:1rem}.ba .t2{right:1rem}
+.hist h2{font-size:clamp(2.4rem,5vw,3.8rem);margin:1rem 0 1.2rem}
+.hist p{color:#c8c8c2;margin-bottom:1.2rem}
+.mile{list-style:none;padding:0;margin:1.6rem 0 2rem;display:grid;gap:0}
+.mile li{display:grid;grid-template-columns:90px 1fr;gap:1rem;padding:.9rem 0;border-top:1px solid #2a2e32}
+.mile b{font-family:var(--fh);font-size:1.6rem;color:var(--y);line-height:1.1}
+
+/* branchen dunkel + partikel */
+.bran{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #2a2e32;border-left:1px solid #2a2e32}
+.bran div{padding:2rem 1.6rem 2.2rem;border-right:1px solid #2a2e32;border-bottom:1px solid #2a2e32;position:relative;transition:background-color .4s}
+.bran div:hover{background:rgba(255,204,1,.06)}
+.bran div::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.bran div:hover::after{transform:scaleX(1)}
+.bran svg{width:44px;height:44px;color:var(--y);margin-bottom:1.4rem}
+.bran h3{font-size:1.6rem;margin-bottom:.5rem}
+.bran p{color:#bcbcb6;font-size:.98rem;line-height:1.55}
+.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.dark>.wrap,.fx>.wrap{position:relative;z-index:1}
+
+/* ablauf horizontal */
+.hsteps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding-top:58px}
+.hline{position:absolute;left:28px;right:28px;top:26px;height:4px;background:var(--line)}
+.hline i{display:block;height:100%;background:var(--y-d);transform:scaleX(0);transform-origin:left}
+.hstep{position:relative}
+.hstep .n{position:absolute;top:-58px;left:0;width:56px;height:56px;border-radius:var(--r);background:var(--paper);border:3px solid var(--line);display:grid;place-items:center;font-family:var(--fh);font-weight:800;font-size:1.6rem;transition:background-color .5s,border-color .5s,transform .5s var(--ease)}
+.hstep.is-on .n{background:var(--y);border-color:var(--y);transform:rotate(-6deg) scale(1.06)}
+.hstep figure{margin:0 0 1.2rem;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;background:var(--paper-2)}
+.hstep figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.hstep:hover figure img{transform:scale(1.06)}
+.hstep h3{font-size:1.9rem;margin-bottom:.4rem}
+.hstep p{color:var(--grey);font-size:1rem;line-height:1.6}
+
+/* galerie: zwei laufende reihen */
+.strip{display:grid;gap:1rem;overflow:hidden;padding-block:.5rem}
+.strip .row{display:flex;gap:1rem;width:max-content;animation:tick 60s linear infinite}
+.strip .row.rev{animation-direction:reverse;animation-duration:70s}
+.strip:hover .row{animation-play-state:paused}
+.strip button{flex:none;width:clamp(240px,26vw,340px);aspect-ratio:4/3;border:0;padding:0;border-radius:var(--r);overflow:hidden;cursor:zoom-in;position:relative;background:var(--ink-2)}
+.strip button img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .6s}
+.strip button:hover img{transform:scale(1.07)}
+.strip button span{position:absolute;left:.7rem;bottom:.7rem;background:var(--y);color:var(--ink);font-weight:700;font-size:.85rem;padding:.2rem .6rem;border-radius:3px;transform:translateY(calc(100% + 1rem));transition:transform .4s var(--ease)}
+.strip button:hover span,.strip button:focus-visible span{transform:none}
+.lb{position:fixed;inset:0;z-index:300;background:rgba(10,11,12,.94);display:none;align-items:center;justify-content:center;padding:1rem}
+.lb.on{display:flex;animation:fade .3s}
+.lb img{max-height:86vh;max-width:min(92vw,1000px);border-radius:var(--r)}
+.lb button{position:absolute;width:58px;height:58px;border-radius:var(--r);border:0;background:var(--y);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.lb button svg{width:24px;height:24px}
+.lb .x{top:1rem;right:1rem}.lb .p{left:1rem;top:50%}.lb .n{right:1rem;top:50%}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* netzwerk weltweit */
+.world .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.world h2{font-size:clamp(2.4rem,5vw,3.8rem);margin:1rem 0 1.2rem}
+.world p{color:var(--grey);margin-bottom:1.8rem}
+.net{width:100%;max-width:560px;margin-inline:auto}
+.net .ln{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:4 6;opacity:.35;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.net .nd{fill:var(--ink)}
+.net .nd.y{fill:var(--y-d)}
+.net .pl{transform-box:fill-box;transform-origin:center;animation:ping 3s ease-out infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+
+/* zertifikate */
+.certs{background:var(--paper-2)}
+.certs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.certs h2{font-size:clamp(2.4rem,5vw,3.8rem);margin:1rem 0 1.2rem}
+.certs p{color:var(--grey);margin-bottom:1.4rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.tags span{border:2px solid var(--ink);border-radius:3px;padding:.25rem .7rem;font-weight:700;font-size:.9rem}
+.tags span:first-child{background:var(--ink);color:var(--y)}
+.docs{position:relative;height:clamp(340px,40vw,470px);perspective:1200px}
+.doc{position:absolute;top:0;width:58%;aspect-ratio:1/1.41;background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,.45);transition:transform 1.2s var(--ease),opacity 1s}
+.doc img{width:100%;height:100%;object-fit:cover}
+.doc.d1{left:4%;transform:rotate(-14deg) translateX(-60px);opacity:0}
+.doc.d2{right:4%;top:8%;transform:rotate(14deg) translateX(60px);opacity:0}
+.docs.on .doc.d1{transform:rotate(-5deg);opacity:1}.docs.on .doc.d2{transform:rotate(5deg);opacity:1}
+.doc:hover{z-index:2}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,5vw,4rem)}
+.faq h2{font-size:clamp(2.4rem,5vw,3.8rem);margin:1rem 0 1.2rem}
+.faq .side p{color:var(--grey);margin-bottom:1.6rem}
+.qa{border-top:2px solid var(--ink)}
+.qa:last-child{border-bottom:2px solid var(--ink)}
+.qa button{width:100%;display:flex;justify-content:space-between;gap:1rem;align-items:center;background:none;border:0;padding:1.3rem 0;font:inherit;font-weight:700;font-size:1.12rem;text-align:left;cursor:pointer;color:var(--ink)}
+.qa .pm{width:36px;height:36px;flex:none;border-radius:var(--r);background:var(--y);position:relative;transition:transform .4s var(--ease),background-color .3s}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;background:var(--ink);translate:-50% -50%}
+.qa .pm::after{rotate:90deg;transition:rotate .4s var(--ease)}
+.qa.open .pm{background:var(--ink)}.qa.open .pm::before,.qa.open .pm::after{background:var(--y)}.qa.open .pm::after{rotate:0deg}
+.qa .an{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.qa.open .an{grid-template-rows:1fr}
+.qa .an>div{overflow:hidden}
+.qa .an p{padding:0 0 1.4rem;color:var(--grey);max-width:60ch}
+
+/* kontakt */
+.contact .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.contact h2{font-size:clamp(2.6rem,6vw,4.6rem);margin:1rem 0 1rem}
+.contact .intro{color:#bcbcb6;margin-bottom:2rem;max-width:52ch}
+.form{background:#fff;color:var(--ink);border-radius:var(--r);padding:clamp(1.3rem,3vw,2.2rem);border-top:8px solid var(--y)}
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1.8rem}
+.segs button{background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;color:var(--grey)}
+.segs button:disabled{cursor:default}
+.segs i{display:block;height:6px;border-radius:3px;background:var(--paper-2);overflow:hidden;margin-bottom:.5rem}
+.segs i::after{content:"";display:block;height:100%;background:var(--y-d);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.segs .done i::after,.segs .cur i::after{transform:scaleX(1)}
+.segs .cur i::after{background:repeating-linear-gradient(-45deg,var(--y) 0 8px,var(--y-d) 8px 16px);animation:bars 1s linear infinite;background-size:22.6px 100%}
+@keyframes bars{to{background-position:22.6px 0}}
+.segs span{font-weight:700;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase}
+.segs .cur span{color:var(--ink)}
+.pane{border:0;margin:0;padding:0;min-width:0;animation:fin .5s var(--ease)}
+.pane[hidden]{display:none}
+@keyframes fin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pane legend{font-family:var(--fh);font-weight:800;text-transform:uppercase;font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.05;padding:0;margin-bottom:1.2rem;outline:none}
+.lbl{display:block;font-weight:700;margin:0 0 .5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;gap:.4rem;border:2px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-weight:600;font-size:.95rem;cursor:pointer;transition:border-color .2s,background-color .2s,transform .2s var(--ease)}
+.chips span:hover{border-color:var(--ink);transform:translateY(-1px)}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--y)}
+.chips input:checked+span::before{content:"✓"}
+.chips input:focus-visible+span{outline:3px solid var(--y-d);outline-offset:2px}
+.field{margin-bottom:1.1rem}
+.field label{display:block;font-weight:700;margin-bottom:.4rem}
+.field input,.field textarea{width:100%;font:inherit;font-size:1.02rem;padding:.95rem 1rem;border:2px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);transition:border-color .2s,background-color .2s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.field [aria-invalid="true"]{border-color:var(--red);background:#fdf3f2}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.consent{display:flex;gap:.8rem;align-items:flex-start;font-size:.92rem;color:var(--grey);cursor:pointer}
+.consent input{width:24px;height:24px;margin-top:.1rem;accent-color:var(--ink);flex:none}
+.hp{position:absolute;left:-9999px}
+.ferr{margin-top:1rem;padding:.8rem 1rem;border-radius:var(--r);background:#fdf3f2;border:1px solid #efc9c5;color:#8f2118;font-weight:600}
+.ferr[hidden]{display:none}
+.fnav{display:flex;gap:1rem;margin-top:1.6rem}
+.fnav .next{margin-left:auto}
+.fnav .back[hidden]{display:none}
+.ok{text-align:center;display:grid;gap:1rem;justify-items:center;padding:2rem 0;animation:fin .6s var(--ease)}
+.ok[hidden]{display:none}
+.ok .tick{width:80px;height:80px;border-radius:var(--r);background:var(--y);display:grid;place-items:center;transform:rotate(-6deg)}
+.ok .tick svg{width:40px;height:40px;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .7s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ok h3{font-size:2rem}.ok p{color:var(--grey);max-width:44ch}
+.form.sent .fbody{display:none}
+.card-c{background:var(--ink-2);border:1px solid #2a2e32;border-radius:var(--r);overflow:hidden}
+.card-c figure{margin:0;aspect-ratio:4/4.2;position:relative;background:#222}
+.card-c figure img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.card-c figure figcaption{position:absolute;left:0;bottom:0;background:var(--y);color:var(--ink);font-weight:700;font-size:.88rem;padding:.4rem .9rem;border-top-right-radius:var(--r)}
+.card-c ul{list-style:none;margin:0;padding:1.2rem 1.4rem 1.4rem;display:grid;gap:.2rem}
+.card-c li a,.card-c li div{display:flex;gap:.9rem;align-items:center;padding:.7rem 0;text-decoration:none;border-bottom:1px solid #2a2e32}
+.card-c li:last-child a,.card-c li:last-child div{border-bottom:0}
+.card-c .ico{width:42px;height:42px;border-radius:var(--r);background:rgba(255,204,1,.14);color:var(--y);display:grid;place-items:center;flex:none;transition:background-color .3s,color .3s}
+.card-c li a:hover .ico{background:var(--y);color:var(--ink)}
+.card-c .ico svg{width:20px;height:20px}
+.card-c small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#9a9a94}
+.card-c b{font-size:1rem;line-height:1.35}
+
+/* footer */
+footer{background:#060707;color:#bcbcb6;padding:4rem 0 1.4rem;font-size:.96rem}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+footer img{height:48px;width:auto;margin-bottom:1.2rem}
+footer h4{color:#fff;font-size:1.2rem;margin-bottom:.8rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+footer a{text-decoration:none}footer a:hover{color:var(--y)}
+.giant{font-family:var(--fh);font-weight:800;font-size:clamp(5rem,22vw,19rem);line-height:.8;text-align:center;color:transparent;-webkit-text-stroke:2px #2a2e32;letter-spacing:.02em;margin:3rem 0 1.5rem;user-select:none;display:flex;justify-content:center}
+.giant span{display:inline-block;transition:color .4s,-webkit-text-stroke-color .4s,transform .6s var(--ease)}
+.giant span:hover{color:var(--y);-webkit-text-stroke-color:var(--y);transform:translateY(-8px)}
+.legal{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.86rem;border-top:1px solid #1f2326;padding-top:1.2rem}
+.totop{position:fixed;right:1rem;bottom:1rem;z-index:90;width:54px;height:54px;border-radius:var(--r);border:0;background:var(--ink);color:var(--y);cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s var(--ease);box-shadow:0 12px 26px -10px rgba(0,0,0,.6)}
+.totop.on{opacity:1;transform:none}
+.totop svg{width:24px;height:24px}
+.fab{position:fixed;left:1rem;bottom:1rem;z-index:90;display:none}
+.fab a{display:flex;align-items:center;gap:.6rem;background:var(--y);color:var(--ink);font-weight:800;text-decoration:none;border-radius:var(--r);padding:.95rem 1.3rem;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+.fab svg{width:22px;height:22px}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.rv-l{transform:translateX(-50px)}.js .rv.rv-r{transform:translateX(50px)}.js .rv.rv-z{transform:scale(.92)}
+.js .rv.shown[class]{opacity:1;transform:none}
+.js .clipin{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s var(--ease)}
+.js .clipin.shown{clip-path:inset(0 0 0 0)}
+
+@media (max-width:1060px){
+  .nav nav,.nav .tel{display:none}.burger{display:grid;place-items:center}
+  .nav nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:2px solid var(--ink);padding:.5rem 1.25rem 1.2rem;margin:0}
+  .nav nav.open a{padding:1rem .4rem;border-bottom:1px solid var(--line);font-size:1.1rem}
+  .nav nav.open .btn{margin:1rem 0 0}
+  .hero .wrap,.hist .wrap,.world .wrap,.certs .wrap,.faq .wrap,.contact .wrap{grid-template-columns:1fr}
+  .hero-media{max-width:480px;aspect-ratio:4/4.4;margin-right:24px}
+  .statband .wrap{grid-template-columns:repeat(2,1fr);row-gap:2rem}
+  .bran{grid-template-columns:repeat(2,1fr)}
+  .prow{grid-template-columns:60px 1fr auto}.prow p{grid-column:2 / 3;grid-row:2}
+  .card-c{display:grid;grid-template-columns:1fr 1fr}.card-c figure{aspect-ratio:auto;min-height:100%}
+  footer .cols{grid-template-columns:1fr 1fr}.fab{display:block}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .head h2,.contact h2{font-size:2.5rem;overflow-wrap:break-word}.hist h2,.world h2,.certs h2,.faq h2{font-size:2.3rem}
+  .nav .wrap{min-height:74px}.nav img.logo{height:40px}
+  .hsteps{grid-template-columns:1fr;padding-top:0;padding-left:74px;gap:2.4rem}
+  .hline{left:26px;right:auto;top:10px;bottom:10px;width:4px;height:auto}.hline i{transform-origin:top;transform:scaleY(0)}
+  .hstep .n{top:0;left:-74px}
+  .bran,.grid2{grid-template-columns:1fr}
+  .prow{grid-template-columns:1fr;gap:.6rem;padding:1.4rem 0}.prow:hover{padding-inline:0}.prow p{grid-column:auto;grid-row:auto}
+  .prow .thumb{display:block;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;order:-1}.prow .thumb img{width:100%;height:100%;object-fit:cover}
+  .card-c{grid-template-columns:1fr}.card-c figure{aspect-ratio:4/3}
+  footer .cols{grid-template-columns:1fr}
+  .stamp{width:96px;height:96px;right:-10px}.stamp strong{font-size:1.6rem}
+  .fnav .btn{flex:1}
+  .js .rv.rv-l{transform:translateX(-28px)}.js .rv.rv-r{transform:translateX(28px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv[class]{opacity:1!important;transform:none!important}.js .clipin{clip-path:none}
+  .tiles{display:none}.hero-media img{transform:none}.hl{background-size:100% 38%}
+  .doc.d1{transform:rotate(-5deg);opacity:1}.doc.d2{transform:rotate(5deg);opacity:1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#kontakt">Zum Anfrageformular springen</a>
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" aria-label="Teguma – zur Startseite"><img class="logo" src="https://teguma.de/wp-content/uploads/2026/03/teguma-2.png" alt="Teguma" width="132" height="52" /></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="mainnav" aria-label="Hauptnavigation">
+      <a href="#produkte">Produkte</a>
+      <a href="#historie">Historie</a>
+      <a href="#branchen">Branchen</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontakt" class="btn btn--k">Anfrage senden<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </nav>
+    <a class="tel" href="tel:+49394124203"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>03941 / 24203</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero" aria-label="Teguma – Gummiprodukte nach Maß">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow fu" style="--fd:.05s"><b>1854</b>Teguma GmbH · Halberstadt</span>
+      <h1><span class="ln"><span>Gummiteile</span></span><span class="ln"><span>nach Maß.</span></span><span class="ln"><span><span class="hl" id="heroHl">Seit 1854.</span></span></span></h1>
+      <p class="lead fu" style="--fd:.4s">Dichtungen, Formteile, Platten und Gewebe – gefertigt in Halberstadt nach Ihrer Zeichnung, Ihrem Muster oder Ihrer Spezifikation. Aus über 200 eigenen Gummimischungen.</p>
+      <div class="cta fu" style="--fd:.55s"><a class="btn btn--y" href="#kontakt">Anfrage senden<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--o" href="#produkte">Produkte ansehen</a></div>
+      <div class="trustrow fu" style="--fd:.7s">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg><span>ISO 9001:2015<small>zertifiziert</small></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11H3z"/><path d="M9 21v-6h6v6"/></svg><span>Made in Germany<small>Familienbetrieb</small></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="13" height="10"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>1–6 Wochen<small>übliche Lieferzeit</small></span></div>
+      </div>
+    </div>
+    <div style="position:relative">
+      <div class="stamp" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="cp" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text font-family="Outfit,sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.6" fill="#FFCC01"><textPath href="#cp">MADE IN GERMANY · SEIT 1854 ·</textPath></text></svg><strong>170+<small style="display:block;font-family:var(--ff);font-size:.62rem;letter-spacing:.12em;color:#fff;text-align:center">JAHRE</small></strong></div>
+      <div class="hero-media">
+        <img src="https://teguma.de/wp-content/uploads/2026/03/teguma-halberstadt-1.webp" alt="Das Teguma Werk in Halberstadt" />
+        <div class="tiles" id="tiles" aria-hidden="true"></div>
+        <div class="hero-tag"><i></i>Fertigung in Halberstadt – kleine wie große Stückzahlen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="tr"><span>Gummiformteile<i></i>Dichtungen<i></i>Gummiplatten<i></i>Gummigewebe<i></i>Besenschläuche<i></i>EPDM<i></i>NBR<i></i>SBR<i></i>Silikon<i></i>FKM<i></i>Naturkautschuk<i></i></span><span>Gummiformteile<i></i>Dichtungen<i></i>Gummiplatten<i></i>Gummigewebe<i></i>Besenschläuche<i></i>EPDM<i></i>NBR<i></i>SBR<i></i>Silikon<i></i>FKM<i></i>Naturkautschuk<i></i></span></div></div>
+
+<!-- STATS -->
+<section class="statband" aria-label="Teguma in Zahlen">
+  <div class="wrap">
+    <div class="s"><strong data-count="1854" data-from="1800" data-plain="1">1854</strong><span>Gründungsjahr</span></div>
+    <div class="s"><strong><span data-count="200">200</span>+</strong><span>eigene Gummimischungen</span></div>
+    <div class="s"><strong><span data-count="140">140</span></strong><span>Produkte</span></div>
+    <div class="s"><strong><span data-count="10000">10.000</span>+</strong><span>Lieferungen</span></div>
+  </div>
+</section>
+
+<!-- PRODUKTE -->
+<section id="produkte">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow"><b>01</b>Produkte</span><h2>Sechs Produktgruppen. <span class="hl">Ein Werk.</span></h2></div><p>Fahren Sie über eine Zeile für eine Vorschau – mit einem Klick auf den Pfeil fragen Sie direkt an.</p></div>
+    <div class="plist" id="plist"></div>
+    <div class="sonder rv"><div><h3>Ihr Bauteil ist nicht dabei?</h3><p>Wir fertigen nach Zeichnung, Muster oder Spezifikation.</p></div><a class="btn btn--k" href="#kontakt" data-pick="Sonderanfertigung">Sonderanfertigung anfragen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+  <div class="peek" id="peek" aria-hidden="true"><img id="peekImg" alt="" /></div>
+</section>
+
+<!-- HISTORIE -->
+<section class="hist dark" id="historie">
+  <div class="wrap">
+    <div class="ba rv rv-l" id="ba" role="slider" tabindex="0" aria-label="Vergleich: Halberstadt 1854 und heute" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img src="https://teguma.de/wp-content/uploads/2026/11/teguma-luftbild-halberstadt.webp" alt="Das Teguma Werk heute, Luftaufnahme" loading="lazy" draggable="false" />
+      <img class="old" src="https://teguma.de/wp-content/uploads/2026/03/Halberstadt-min-1.webp" alt="Historische Ansicht der Manufactur in Halberstadt" loading="lazy" draggable="false" />
+      <span class="bar"></span><span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+      <span class="tg t1">1854</span><span class="tg t2">Heute</span>
+    </div>
+    <div>
+      <span class="eyebrow"><b>02</b>Historie</span>
+      <h2>Von der Manufactur zum <span class="hl">Spezialisten</span></h2>
+      <p>Aus der „Mechanischen Manufactur technischer Gewebe“ wurde ein zertifizierter Hersteller hochwertiger Gummiprodukte – geführt als Familienbetrieb, seit über 170 Jahren in Halberstadt.</p>
+      <ul class="mile">
+        <li><b>1854</b><span>Gründung in Halberstadt</span></li>
+        <li><b>200+</b><span>eigene Gummimischungen auf Basis von EPDM, NBR, SBR, Silikon, FKM und Naturkautschuk</span></li>
+        <li><b>Heute</b><span>ISO 9001:2015 · Kunden in über 25 Ländern</span></li>
+      </ul>
+      <a class="btn btn--ol" href="https://teguma.de/historie/">Zur Historie<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- BRANCHEN -->
+<section class="dark" id="branchen" style="padding-top:0">
+  <canvas class="dust" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow"><b>03</b>Branchen</span><h2>Wo unsere Teile <span class="hl">arbeiten</span></h2></div><p>Gummiwerkstoffe für anspruchsvolle Einsätze – vom Schienenfahrzeug bis zur Kehrmaschine.</p></div>
+    <div class="bran">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V9l4 3V9l4 3V9l4 3V4h4v16"/></svg><h3>Industrie</h3><p>Dichtungen, Formteile und Platten für den industriellen Einsatz.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="m7 21 2-4M17 21l-2-4"/></svg><h3>Schienenfahrzeugbau</h3><p>Brandschutzgerechte Gummiformteile nach DIN EN 45545-2 und DIN 5510-2.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg><h3>Elektrotechnik</h3><p>Gummiwerkstoffe nach Ihrer Zeichnung, Ihrem Muster oder Ihrer Spezifikation.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h13l3-6H6z"/><circle cx="7" cy="19" r="2"/><circle cx="16" cy="19" r="2"/><path d="M19 11V6"/></svg><h3>Kehr- &amp; Reinigungstechnik</h3><p>Robuste Besen- und Bürstenschläuche für den Dauereinsatz.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABLAUF -->
+<section id="ablauf">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow"><b>04</b>Ablauf</span><h2>Von der Idee zum <span class="hl">Bauteil</span></h2></div><p>In drei klaren Schritten von Ihrer Anfrage zum fertigen Gummiteil.</p></div>
+    <div class="hsteps" id="hsteps">
+      <div class="hline" aria-hidden="true"><i id="hfill"></i></div>
+      <div class="hstep"><span class="n">1</span><figure><img loading="lazy" src="https://teguma.de/wp-content/uploads/2026/03/Materialauswahl-und-Planung-fur-Gummiprodukte-3.png" alt="Materialauswahl und Planung" /></figure><h3>Planung</h3><p>Wir prüfen Zeichnung, Muster oder Spezifikation und wählen aus über 200 Mischungen den passenden Werkstoff.</p></div>
+      <div class="hstep"><span class="n">2</span><figure><img loading="lazy" src="https://teguma.de/wp-content/uploads/2026/03/Qualitatskontrolle-bei-der-Produktion-von-Gummiprodukten-3.png" alt="Qualitätskontrolle in der Produktion" /></figure><h3>Produktion</h3><p>Gefertigt in Halberstadt – in kleinen wie großen Stückzahlen, geprüft nach Normen wie DIN ISO 3302-1.</p></div>
+      <div class="hstep"><span class="n">3</span><figure><img loading="lazy" src="https://teguma.de/wp-content/uploads/2026/03/2150913773-min-3.png" alt="Lieferung von Gummiprodukten" /></figure><h3>Lieferung</h3><p>Termingerecht – in der Regel innerhalb von 1 bis 6 Wochen, je nach Auftrag und Anforderungen.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="einblicke" style="padding-top:0">
+  <div class="wrap"><div class="head" style="margin-bottom:2rem"><div><span class="eyebrow"><b>05</b>Einblicke</span><h2>Werk &amp; Werkstoffe</h2></div><p>Bewegen Sie die Maus über die Bilder zum Anhalten – Klick zum Vergrößern.</p></div></div>
+  <div class="strip" id="strip"><div class="row" id="row1"></div><div class="row rev" id="row2"></div></div>
+</section>
+
+<!-- WELTWEIT -->
+<section class="world" style="padding-top:0">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><b>06</b>Weltweit</span>
+      <h2>Halberstadt liefert in über <span class="hl">25 Länder</span></h2>
+      <p>Über 1.000 zufriedene Kunden und rund 450 Lieferanten – unsere Gummiprodukte sind in Deutschland und international im Einsatz.</p>
+      <a class="btn btn--y" href="#kontakt">Anfrage senden<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <svg class="net rv rv-z" id="net" viewBox="0 0 560 420" role="img" aria-label="Netzwerk: von Halberstadt in über 25 Länder"></svg>
+  </div>
+</section>
+
+<!-- ZERTIFIKATE -->
+<section class="certs" id="zertifikate">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><b>07</b>Qualität</span>
+      <h2>Zertifiziert nach <span class="hl">ISO 9001:2015</span></h2>
+      <p>Maßgebliche Normen für unsere Produkte sind unter anderem der Brandschutz im Schienenfahrzeugbau, das Brandverhalten von Baustoffen und die Toleranzklassen für Formteile.</p>
+      <div class="tags"><span>ISO 9001:2015</span><span>DIN EN 45545-2</span><span>DIN 5510-2</span><span>DIN 4102</span><span>DIN ISO 3302-1 · M1–M4</span></div>
+      <a class="btn btn--k" href="https://teguma.de/zertifikate/">Zertifikate ansehen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="docs" id="docs">
+      <a class="doc d1" href="https://teguma.de/wp-content/uploads/2025/03/Teguma-Zertifikat-in-deutscher-Sprache-PDF_0001_page-0001.jpg" target="_blank" rel="noopener"><img loading="lazy" src="https://teguma.de/wp-content/uploads/2025/03/Teguma-Zertifikat-in-deutscher-Sprache-PDF_0001_page-0001.jpg" alt="ISO 9001:2015 Zertifikat (Deutsch)" /></a>
+      <a class="doc d2" href="https://teguma.de/wp-content/uploads/2025/03/Teguma-Zertifikat-in-englischer-Sprache-PDF_0001_page-0001.jpg" target="_blank" rel="noopener"><img loading="lazy" src="https://teguma.de/wp-content/uploads/2025/03/Teguma-Zertifikat-in-englischer-Sprache-PDF_0001_page-0001.jpg" alt="ISO 9001:2015 Zertifikat (Englisch)" /></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="side">
+      <span class="eyebrow"><b>08</b>FAQ</span>
+      <h2>Häufige <span class="hl">Fragen</span></h2>
+      <p>Ihre Frage ist nicht dabei? Rufen Sie uns an – wir beraten Sie persönlich.</p>
+      <a class="btn btn--o" href="tel:+49394124203">+49 (0) 3941 / 24203</a>
+    </div>
+    <div id="faqL">
+      <div class="qa open"><button aria-expanded="true">Welche Produkte bietet Teguma an?<span class="pm" aria-hidden="true"></span></button><div class="an"><div><p>Wir fertigen Dichtungen, Zuschnitte, Formteile und weitere Gummiprodukte für zahlreiche Branchen – von der Industrie bis zum Schienenfahrzeugbau.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Wie lange dauert die Lieferung?<span class="pm" aria-hidden="true"></span></button><div class="an"><div><p>Die Lieferzeit beträgt in der Regel 1 bis 6 Wochen – abhängig von Auftrag und Anforderungen.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Fertigen Sie auch nach Kundenwunsch?<span class="pm" aria-hidden="true"></span></button><div class="an"><div><p>Ja. Wir fertigen nach Ihrer Zeichnung, Ihrem Muster oder Ihrer technischen Spezifikation – in kleinen wie in großen Stückzahlen.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Welche Qualitätsstandards erfüllen Ihre Produkte?<span class="pm" aria-hidden="true"></span></button><div class="an"><div><p>Wir verfügen über mehr als 200 eigene Gummimischungen auf Basis von EPDM, NBR, SBR, Silikon, FKM und Naturkautschuk. Maßgebliche Normen sind u. a. DIN EN 45545-2, DIN 5510-2, DIN 4102 und DIN ISO 3302-1 (Toleranzklassen M1–M4).</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Ist Teguma zertifiziert?<span class="pm" aria-hidden="true"></span></button><div class="an"><div><p>Ja, wir sind nach ISO 9001:2015 zertifiziert. Die Zertifikate finden Sie auf Deutsch und Englisch unter „Zertifikate“.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="contact dark" id="kontakt">
+  <canvas class="dust" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><b>09</b>Anfrage</span>
+      <h2>Lassen Sie uns <span class="hl">sprechen.</span></h2>
+      <p class="intro">Drei kurze Schritte – Ihre Anfrage geht direkt an das Team der Teguma GmbH in Halberstadt.</p>
+      <form class="form" id="form" novalidate aria-label="Anfrage an die Teguma GmbH">
+        <div class="fbody">
+          <div class="segs" id="segs">
+            <button type="button" data-go="0"><i></i><span>1 · Bedarf</span></button>
+            <button type="button" data-go="1"><i></i><span>2 · Details</span></button>
+            <button type="button" data-go="2"><i></i><span>3 · Kontakt</span></button>
+          </div>
+          <fieldset class="pane">
+            <legend tabindex="-1">Was dürfen wir für Sie fertigen?</legend>
+            <span class="lbl" id="l-prod">Produkt *</span>
+            <div class="chips" id="c-prod" role="radiogroup" aria-labelledby="l-prod"></div>
+            <span class="lbl" id="l-bran">Branche</span>
+            <div class="chips" id="c-bran" role="radiogroup" aria-labelledby="l-bran"></div>
+          </fieldset>
+          <fieldset class="pane" hidden>
+            <legend tabindex="-1">Ein paar Details zu Ihrem Bedarf</legend>
+            <div class="grid2">
+              <div class="field"><label for="f-menge">Stückzahl (ca.) *</label><input id="f-menge" name="menge" type="text" inputmode="numeric" placeholder="z. B. 500" /></div>
+              <div class="field"><label for="f-werk">Werkstoff (falls bekannt)</label><input id="f-werk" name="werkstoff" type="text" placeholder="z. B. EPDM, NBR …" /></div>
+            </div>
+            <span class="lbl" id="l-zeit">Zeitraum</span>
+            <div class="chips" id="c-zeit" role="radiogroup" aria-labelledby="l-zeit"></div>
+            <div class="field"><label for="f-msg">Beschreibung *</label><textarea id="f-msg" name="nachricht" rows="4" placeholder="Maße, Normen, Zeichnungsnummer, Einsatzbereich …"></textarea></div>
+          </fieldset>
+          <fieldset class="pane" hidden>
+            <legend tabindex="-1">Wie erreichen wir Sie?</legend>
+            <div class="grid2">
+              <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" type="text" autocomplete="name" /></div>
+              <div class="field"><label for="f-firma">Unternehmen</label><input id="f-firma" name="firma" type="text" autocomplete="organization" /></div>
+              <div class="field"><label for="f-mail">E-Mail *</label><input id="f-mail" name="email" type="email" autocomplete="email" /></div>
+              <div class="field"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" /></div>
+            </div>
+            <label class="consent"><input type="checkbox" id="f-ok" /><span>Ich willige ein, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden (<a href="https://teguma.de/datenschutzerklarung/" style="color:inherit">Datenschutz</a>). *</span></label>
+            <div class="hp" aria-hidden="true"><label>Bitte leer lassen <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+          </fieldset>
+          <p class="ferr" id="ferr" role="alert" hidden></p>
+          <div class="fnav">
+            <button type="button" class="btn btn--o back" id="back" hidden>Zurück</button>
+            <button type="submit" class="btn btn--y next" id="next"><span>Weiter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="ok" id="ok" tabindex="-1" hidden>
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#0C0D0E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
+          <h3 id="ok-t">Vielen Dank!</h3>
+          <p>Ihr E-Mail-Programm öffnet sich mit Ihrer vorbereiteten Anfrage. Bitte senden Sie diese dort ab – oder rufen Sie uns an: <a href="tel:+49394124203"><strong>+49 (0) 3941 / 24203</strong></a>.</p>
+        </div>
+        <noscript><p class="ferr">Bitte aktivieren Sie JavaScript oder rufen Sie uns an: +49 (0) 3941 / 24203.</p></noscript>
+      </form>
+    </div>
+    <aside class="card-c rv rv-r" aria-label="Kontaktdaten">
+      <figure><img loading="lazy" src="../assets/teguma-beratung.webp" alt="Persönliche Beratung durch das Teguma Team" width="531" height="760" /><figcaption>Persönliche Beratung</figcaption></figure>
+      <ul>
+        <li><a href="tel:+49394124203"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><small>Telefon</small><b>+49 (0) 3941 / 24203</b></span></a></li>
+        <li><a href="mailto:info@teguma.de"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>E-Mail</small><b>info@teguma.de</b></span></a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Bleichstra%C3%9Fe+2,+38820+Halberstadt" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Standort</small><b>Bleichstraße 2, 38820 Halberstadt</b></span></a></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="https://teguma.de/wp-content/uploads/2026/03/logo-teguma-1-2.png" alt="Teguma" width="132" height="52" /><p>Teguma GmbH – zertifizierter Hersteller hochwertiger Gummiprodukte aus Halberstadt, seit 1854.</p></div>
+      <div><h4>Navigation</h4><ul><li><a href="https://teguma.de/">Startseite</a></li><li><a href="https://teguma.de/historie/">Historie</a></li><li><a href="https://teguma.de/produkte/">Produkte</a></li><li><a href="https://teguma.de/aktuelles/">Aktuelles</a></li><li><a href="https://teguma.de/kontakt/">Kontakt</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="https://teguma.de/impressum/">Impressum</a></li><li><a href="https://teguma.de/datenschutzerklarung/">Datenschutz</a></li><li><a href="https://teguma.de/verkaufsbedingungen/">Verkaufsbedingungen</a></li><li><a href="https://teguma.de/zertifikate/">Zertifikate</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li><a href="tel:+49394124203">+49 (0) 3941 / 24203</a></li><li><a href="mailto:info@teguma.de">info@teguma.de</a></li><li>Bleichstraße 2<br>38820 Halberstadt</li><li><a href="https://teguma.de/en/">English version</a></li></ul></div>
+    </div>
+    <div class="giant" id="giant" aria-hidden="true"><span>T</span><span>E</span><span>G</span><span>U</span><span>M</span><span>A</span></div>
+    <div class="legal"><span>© 2026 Teguma GmbH. Alle Rechte vorbehalten.</span><span>Made in Germany · Halberstadt</span></div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="fab"><a href="tel:+49394124203" aria-label="Jetzt anrufen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Anrufen</a></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht">
+  <button class="x" id="lbX" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="p" id="lbP" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+  <img id="lbImg" alt="" />
+  <button class="n" id="lbN" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches, fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var U='https://teguma.de/wp-content/uploads/';
+  var ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var SEND='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>';
+
+  /* hero: Kachelwand wird zurückgebaut */
+  var tiles=$('#tiles'), hero=$('#hero');
+  for(var i=0;i<48;i++){ var b=document.createElement('b'), c=i%6, r=Math.floor(i/6); b.style.transitionDelay=(c*70+r*60+(i%4)*40+300)+'ms'; b.style.setProperty('--rot',((i*7)%9-4)+'deg'); tiles.appendChild(b); }
+  requestAnimationFrame(function(){ setTimeout(function(){ hero.classList.add('is-on'); $('#heroHl').classList.add('on'); }, reduce?0:250); });
+
+  /* Produkte */
+  var PROD=[
+    ['Gummiformteile im Waggonbau','Formteile für Schienenfahrzeuge – brandschutzgerecht nach DIN EN 45545-2 und DIN 5510-2.','2026/03/gummiformteile_waggonuebergaenge-01nn-512x384-1-2.webp','https://teguma.de/produkte/'],
+    ['Besenschläuche','Robuste Besen- und Bürstenschläuche für Kehr- und Reinigungstechnik.','2026/03/gummiplatten-02nn-min-1-2.png','https://teguma.de/produkte/'],
+    ['Gummiformteile','Individuelle Formteile für die Industrie – nach Zeichnung, Muster oder Spezifikation.','2026/03/Gummiformteile-07nn-512x384-1-2.jpg','https://teguma.de/produkte/'],
+    ['Gummidichtungen','Zuverlässige Dichtungen aus über 200 eigenen Gummimischungen.','2026/03/dichtungen-01nn-512x384-1-2.jpg','https://teguma.de/produkte/'],
+    ['Gummigewebe','Gewebeverstärkte Gummiwerkstoffe für hohe mechanische Belastungen.','2026/03/gummigewebe-03nn-1024x644-1-1.jpg','https://teguma.de/produkte/'],
+    ['Gummiplatten','Gummiplatten und Zuschnitte in vielen Qualitäten und Stärken.','2026/03/gummiplatten-02nn-512x384-1-2.jpg','https://teguma.de/gummiplatten/']
+  ];
+  var pl=$('#plist');
+  PROD.forEach(function(p,i){ var d=document.createElement('div'); d.className='prow'; d.setAttribute('data-img',U+p[2]);
+    d.innerHTML='<div class="thumb"><img loading="lazy" src="'+U+p[2]+'" alt="'+p[0]+'"></div><span class="n">0'+(i+1)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p><div class="acts"><a href="'+p[3]+'" aria-label="'+p[0]+' – mehr erfahren">'+ARR+'</a><a href="#kontakt" data-pick="'+p[0]+'" aria-label="'+p[0]+' anfragen">'+SEND+'</a></div>';
+    pl.appendChild(d); });
+  /* Bildvorschau folgt dem Cursor */
+  var peek=$('#peek'), peekImg=$('#peekImg'), px=0,py=0,tx=0,ty=0,run=false;
+  function follow(){ px+=(tx-px)*.18; py+=(ty-py)*.18; peek.style.left=px+'px'; peek.style.top=py+'px'; if(run) requestAnimationFrame(follow); }
+  if(fine && !reduce){ $$('.prow').forEach(function(r){
+    r.addEventListener('mouseenter',function(e){ peekImg.src=r.getAttribute('data-img'); tx=px=e.clientX+170; ty=py=e.clientY; peek.classList.add('on'); if(!run){run=true;follow();} });
+    r.addEventListener('mousemove',function(e){ tx=e.clientX+170; ty=e.clientY; });
+    r.addEventListener('mouseleave',function(){ peek.classList.remove('on'); run=false; });
+  }); }
+
+  /* Galerie */
+  var GAL=[
+    ['2026/11/teguma-luftbild-halberstadt.webp','Das Werk in Halberstadt'],['2026/03/final-image-min-3.jpg','Fertigung seit 1854'],
+    ['2026/03/gummiformteile_waggonuebergaenge-01nn-512x384-1-2.webp','Waggonbau'],['2026/03/dichtungen-01nn-512x384-1-2.jpg','Dichtungen'],
+    ['2026/03/Qualitatskontrolle-bei-der-Produktion-von-Gummiprodukten-3.png','Qualitätskontrolle'],['2026/03/gummigewebe-03nn-1024x644-1-1.jpg','Gummigewebe'],
+    ['2026/03/Gummiformteile-07nn-512x384-1-2.jpg','Formteile'],['2026/03/Halberstadt-min-1.webp','Halberstadt, 1854'],
+    ['2026/03/gummiplatten-02nn-512x384-1-2.jpg','Gummiplatten'],['2026/03/teguma-halberstadt-1.webp','Standort Halberstadt']
+  ];
+  var all=[];
+  function fill(row,list){ list.concat(list).forEach(function(g,k){ var b=document.createElement('button'); b.type='button'; b.setAttribute('data-i',GAL.indexOf(g));
+    if(k>=list.length){ b.setAttribute('tabindex','-1'); b.setAttribute('aria-hidden','true'); }
+    b.innerHTML='<img loading="lazy" src="'+U+g[0]+'" alt="'+g[1]+'"><span>'+g[1]+'</span>'; row.appendChild(b); all.push(b); }); }
+  fill($('#row1'),GAL.slice(0,5)); fill($('#row2'),GAL.slice(5));
+  var lb=$('#lb'), lbImg=$('#lbImg'), cur=0, opener=null;
+  function show(i){ cur=(i+GAL.length)%GAL.length; lbImg.src=U+GAL[cur][0]; lbImg.alt=GAL[cur][1]; }
+  all.forEach(function(b){ b.addEventListener('click',function(){ opener=b; show(+b.getAttribute('data-i')); lb.classList.add('on'); $('#lbX').focus(); }); });
+  function close(){ lb.classList.remove('on'); if(opener) opener.focus(); }
+  $('#lbX').addEventListener('click',close); $('#lbP').addEventListener('click',function(){show(cur-1)}); $('#lbN').addEventListener('click',function(){show(cur+1)});
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  addEventListener('keydown',function(e){ if(!lb.classList.contains('on'))return; if(e.key==='Escape')close(); if(e.key==='ArrowLeft')show(cur-1); if(e.key==='ArrowRight')show(cur+1); });
+
+  /* Netzwerk-Grafik */
+  var net=$('#net'), NS='http://www.w3.org/2000/svg', cx=280, cy=210, out='';
+  for(var k=0;k<26;k++){ var ring=k<10?0:k<20?1:2, idx=ring===0?k:ring===1?k-10:k-20, cnt=ring===0?10:ring===1?10:6;
+    var ang=(idx/cnt)*Math.PI*2+ring*.35+((k*37)%10)/40, rad=[110,165,200][ring]*(0.9+((k*13)%7)/40);
+    var x=cx+Math.cos(ang)*rad*1.25, y=cy+Math.sin(ang)*rad*.92; x=Math.max(14,Math.min(546,x)); y=Math.max(14,Math.min(406,y));
+    out+='<line class="ln" x1="'+cx+'" y1="'+cy+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" style="animation-delay:-'+(k%5*.6)+'s"/>';
+    out+='<circle class="pl" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5" fill="none" stroke="#E0B000" stroke-width="1.5" style="animation-delay:'+(k%7*.45)+'s"/>';
+    out+='<circle class="nd'+(k%3===0?' y':'')+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(k%3===0?6:4.5)+'"/>'; }
+  out+='<circle cx="'+cx+'" cy="'+cy+'" r="58" fill="#0C0D0E"/><circle class="pl" cx="'+cx+'" cy="'+cy+'" r="58" fill="none" stroke="#FFCC01" stroke-width="2"/>';
+  out+='<text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" fill="#FFCC01" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="34">25+</text><text x="'+cx+'" y="'+(cy+20)+'" text-anchor="middle" fill="#fff" font-family="Outfit,sans-serif" font-weight="700" font-size="13" letter-spacing="1.5">HALBERSTADT</text>';
+  net.innerHTML=out;
+
+  /* header + scroll */
+  var nav=$('#nav'), prog=$('#prog'), totop=$('#totop'), last=0, ticking=false;
+  function onScroll(){ var y=scrollY||0, h=document.documentElement.scrollHeight-innerHeight;
+    prog.style.transform='scaleX('+(h>0?y/h:0)+')'; nav.classList.toggle('is-stuck',y>30);
+    nav.classList.toggle('is-hidden', y>last && y>600 && !$('#mainnav').classList.contains('open')); last=y;
+    totop.classList.toggle('on',y>900); stepsUpdate(); ticking=false; }
+  addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(onScroll);} },{passive:true});
+  totop.addEventListener('click',function(){ scrollTo({top:0,behavior:reduce?'auto':'smooth'}); });
+  var burger=$('#burger'), mn=$('#mainnav');
+  burger.addEventListener('click',function(){ var o=mn.classList.toggle('open'); burger.setAttribute('aria-expanded',o); burger.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen'); });
+  $$('a',mn).forEach(function(a){ a.addEventListener('click',function(){ mn.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }); });
+
+  /* Einblenden */
+  function addRv(sel,cls){ $$(sel).forEach(function(e){ e.classList.add('rv'); if(cls) e.classList.add(cls); }); }
+  function stagger(sel,step){ $$(sel).forEach(function(p){ var i=0; Array.prototype.forEach.call(p.children,function(c){ if(!c.classList.contains('rv')) return; c.style.setProperty('--d',(i*(step||.1)).toFixed(2)+'s'); i++; }); }); }
+  addRv('.head > div','rv-l'); addRv('.head > p','rv-r');
+  addRv('.prow'); addRv('.statband .s','rv-z'); addRv('.bran > div'); addRv('.hstep'); addRv('.mile li','rv-r');
+  addRv('.hist .wrap > div:last-child > :not(ul)','rv-r'); addRv('.world .wrap > div > *'); addRv('.certs .wrap > div:first-child > *'); addRv('.faq .side > *'); addRv('.qa','rv-r');
+  addRv('.contact .wrap > div > :not(form)'); addRv('.form','rv-z'); addRv('footer .cols > div');
+  stagger('.plist',.07); stagger('.statband .wrap',.12); stagger('.bran',.1); stagger('.hsteps',.15); stagger('.mile',.1); stagger('.hist .wrap > div:last-child',.08);
+  stagger('.world .wrap > div',.1); stagger('.certs .wrap > div:first-child',.08); stagger('.faq .side',.08); stagger('#faqL',.08); stagger('.contact .wrap > div',.1); stagger('footer .cols',.1);
+  $$('.statband strong, .head h2').forEach(function(e){ e.classList.add('clipin'); });
+  function fmt(n,plain){ return plain?String(n):n.toLocaleString('de-DE'); }
+  function count(el){ var to=+el.getAttribute('data-count'), fr=+(el.getAttribute('data-from')||0), plain=el.hasAttribute('data-plain');
+    if(reduce){ el.textContent=fmt(to,plain); return; } var t0=null; el.textContent=fmt(fr,plain);
+    (function st(t){ if(!t0)t0=t; var p=Math.min((t-t0)/1700,1), e=1-Math.pow(1-p,3); el.textContent=fmt(Math.round(fr+(to-fr)*e),plain); if(p<1) requestAnimationFrame(st); })(performance.now()); }
+  var io='IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var t=e.target;
+      t.classList.add('shown','on'); if(t.hasAttribute('data-count')) count(t); $$('[data-count]',t).forEach(count); $$('.hl',t).forEach(function(h){h.classList.add('on')}); io.unobserve(t); }); },{threshold:.12}) : null;
+  $$('.rv, .clipin, .hl, #docs, #giant').forEach(function(el){ io?io.observe(el):el.classList.add('shown','on'); });
+
+  /* Ablauf-Linie */
+  var hs=$('#hsteps'), hf=$('#hfill'), hst=$$('.hstep');
+  function stepsUpdate(){ if(!hs) return; var r=hs.getBoundingClientRect(), mobile=innerWidth<=640;
+    var p=mobile? Math.max(0,Math.min(1,(innerHeight*.65-r.top)/r.height)) : Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(innerHeight*.5)));
+    if(reduce) p=1; hf.style.transform=mobile?'scaleY('+p+')':'scaleX('+p+')';
+    hst.forEach(function(s,i){ s.classList.toggle('is-on', p>=(mobile? (s.offsetTop+20)/hs.offsetHeight : i/(hst.length-1)*0.98)); }); }
+
+  /* Vorher/Nachher */
+  var ba=$('#ba'), drag=false;
+  function setX(x){ var r=ba.getBoundingClientRect(), v=Math.min(98,Math.max(2,(x-r.left)/r.width*100)); ba.style.setProperty('--x',v+'%'); ba.setAttribute('aria-valuenow',Math.round(v)); }
+  ba.addEventListener('pointerdown',function(e){ drag=true; ba.setPointerCapture(e.pointerId); setX(e.clientX); });
+  ba.addEventListener('pointermove',function(e){ if(drag) setX(e.clientX); });
+  ba.addEventListener('pointerup',function(){ drag=false; });
+  ba.addEventListener('keydown',function(e){ var v=+ba.getAttribute('aria-valuenow'); if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ v=Math.min(98,Math.max(2,v+(e.key==='ArrowLeft'?-5:5))); ba.style.setProperty('--x',v+'%'); ba.setAttribute('aria-valuenow',v); e.preventDefault(); } });
+  if(!reduce && io){ var hint=new IntersectionObserver(function(es){ if(!es[0].isIntersecting) return; hint.disconnect(); var t0=null;
+    (function a(t){ if(!t0)t0=t; var p=Math.min((t-t0)/1800,1), v=50+Math.sin(p*Math.PI*2)*18; if(!drag){ ba.style.setProperty('--x',v+'%'); } if(p<1) requestAnimationFrame(a); })(performance.now()); },{threshold:.5}); hint.observe(ba); }
+
+  /* FAQ */
+  $$('#faqL .qa').forEach(function(q){ $('button',q).addEventListener('click',function(){ var was=q.classList.contains('open');
+    $$('#faqL .qa').forEach(function(o){ o.classList.remove('open'); $('button',o).setAttribute('aria-expanded','false'); });
+    if(!was){ q.classList.add('open'); this.setAttribute('aria-expanded','true'); } }); });
+
+  /* Formular: 3 Schritte */
+  var OPT={prod:['Gummiformteile im Waggonbau','Besenschläuche','Gummiformteile','Gummidichtungen','Gummigewebe','Gummiplatten','Sonderanfertigung'],
+           bran:['Industrie','Schienenfahrzeugbau','Elektrotechnik','Kehr- & Reinigungstechnik','Sonstiges'],
+           zeit:['So schnell wie möglich','1–3 Monate','Rahmenauftrag','Erst Muster / Beratung']};
+  Object.keys(OPT).forEach(function(k){ var box=$('#c-'+k); OPT[k].forEach(function(o,i){ var l=document.createElement('label');
+    l.innerHTML='<input type="radio" name="'+k+'" value="'+o.replace(/"/g,'&quot;')+'"><span>'+o.replace(/&/g,'&amp;')+'</span>'; box.appendChild(l); }); });
+  var form=$('#form'), panes=$$('.pane',form), segs=$$('#segs button'), step=0, err=$('#ferr'), back=$('#back'), next=$('#next'), maxStep=0;
+  function val(n){ var r=form.querySelector('input[name="'+n+'"]:checked'); return r?r.value:''; }
+  function render(focus){ panes.forEach(function(p,i){ p.hidden=i!==step; });
+    segs.forEach(function(s,i){ s.classList.toggle('done',i<step); s.classList.toggle('cur',i===step); s.disabled=i>maxStep; });
+    back.hidden=step===0; $('span',next).textContent=step===panes.length-1?'Anfrage senden':'Weiter'; err.hidden=true;
+    if(focus){ $('legend',panes[step]).focus({preventScroll:true}); var t=form.getBoundingClientRect().top; if(t<0||t>innerHeight*.5) form.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); } }
+  function fail(m,el){ err.textContent=m; err.hidden=false; if(el){ el.setAttribute('aria-invalid','true'); el.focus(); } }
+  function ok(){
+    if(step===0 && !val('prod')){ fail('Bitte wählen Sie ein Produkt aus.'); return false; }
+    if(step===1){ var m=$('#f-menge'), t=$('#f-msg'); if(!/\d/.test(m.value)){ fail('Bitte geben Sie die ungefähre Stückzahl an.',m); return false; } if(t.value.trim().length<5){ fail('Bitte beschreiben Sie kurz Ihren Bedarf.',t); return false; } }
+    if(step===2){ var n=$('#f-name'), e=$('#f-mail'); if(n.value.trim().length<2){ fail('Bitte geben Sie Ihren Namen an.',n); return false; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim())){ fail('Bitte geben Sie eine gültige E-Mail-Adresse an.',e); return false; }
+      if(!$('#f-ok').checked){ fail('Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.',$('#f-ok')); return false; } }
+    return true; }
+  form.addEventListener('input',function(e){ e.target.removeAttribute('aria-invalid'); err.hidden=true; });
+  form.addEventListener('change',function(){ err.hidden=true; });
+  segs.forEach(function(s,i){ s.addEventListener('click',function(){ if(i<=maxStep && (i<step || ok())){ step=i; render(true); } }); });
+  back.addEventListener('click',function(){ if(step>0){ step--; render(true); } });
+  form.addEventListener('submit',function(e){ e.preventDefault(); if(!ok()) return; if(step<panes.length-1){ step++; maxStep=Math.max(maxStep,step); render(true); } else send(); });
+  $$('[data-pick]').forEach(function(a){ a.addEventListener('click',function(){ var r=form.querySelector('input[name=prod][value="'+a.getAttribute('data-pick')+'"]'); if(r) r.checked=true; }); });
+  function send(){ var v=form.elements; if(v.website.value.trim()) return;
+    var body=['Name: '+v.name.value.trim(),'Unternehmen: '+(v.firma.value.trim()||'-'),'E-Mail: '+v.email.value.trim(),'Telefon: '+(v.telefon.value.trim()||'-'),'Produkt: '+val('prod'),'Branche: '+(val('bran')||'-'),'Stückzahl: '+v.menge.value.trim(),'Werkstoff: '+(v.werkstoff.value.trim()||'-'),'Zeitraum: '+(val('zeit')||'-'),'','Beschreibung:',v.nachricht.value.trim()].join('\n');
+    var first=v.name.value.trim().split(' ')[0]; if(first) $('#ok-t').textContent='Vielen Dank, '+first+'!';
+    form.classList.add('sent'); var o=$('#ok'); o.hidden=false; o.focus({preventScroll:true});
+    location.href='mailto:info@teguma.de?subject='+encodeURIComponent('Anfrage über die Website – '+val('prod'))+'&body='+encodeURIComponent(body); }
+  render(false);
+
+  /* Gummi-Ringe (ruhig, pausiert außerhalb des Bildschirms) */
+  $$('canvas.dust').forEach(function(cv){
+    if(reduce) return; var ctx=cv.getContext('2d'), W,H,P=[],vis=false,raf=0;
+    function size(){ var r=cv.parentNode.getBoundingClientRect(); W=cv.width=r.width; H=cv.height=r.height; var n=Math.round(Math.min(40,W/32)); P=[]; for(var i=0;i<n;i++) P.push(mk(true)); }
+    function mk(init){ return {x:Math.random()*W,y:init?Math.random()*H:H+14,r:Math.random()*6+3,vy:Math.random()*.3+.1,vx:(Math.random()-.5)*.25,a:Math.random()*.3+.12,g:Math.random()<.5,ph:Math.random()*6.28}; }
+    function tick(t){ if(!vis){raf=0;return;} ctx.clearRect(0,0,W,H);
+      P.forEach(function(p){ p.y-=p.vy; p.x+=p.vx+Math.sin(t/1800+p.ph)*.15; if(p.y<-14) Object.assign(p,mk(false),{x:Math.random()*W});
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.lineWidth=p.r*.5; ctx.strokeStyle=p.g?'rgba(255,204,1,'+p.a+')':'rgba(255,255,255,'+(p.a*.5)+')'; ctx.stroke(); });
+      raf=requestAnimationFrame(tick); }
+    size(); addEventListener('resize',size);
+    if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; if(vis&&!raf) raf=requestAnimationFrame(tick); }).observe(cv.parentNode);
+  });
+  addEventListener('resize',onScroll); onScroll();
+})();
+</script>
+</body>
+</html>
