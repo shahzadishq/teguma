@@ -260,7 +260,7 @@ section{padding:clamp(4rem,8vw,7rem) 0;position:relative}
 .qa .an p{padding:0 0 1.4rem;color:var(--grey);max-width:60ch}
 
 /* kontakt */
-.contact .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.cgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(1.5rem,4vw,3rem);align-items:stretch}
 .contact h2{font-size:clamp(2.6rem,6vw,4.6rem);margin:1rem 0 1rem}
 .contact .intro{color:#bcbcb6;margin-bottom:2rem;max-width:52ch}
 .form{background:#fff;color:var(--ink);border-radius:var(--r);padding:clamp(1.3rem,3vw,2.2rem);border-top:8px solid var(--y)}
@@ -308,9 +308,9 @@ section{padding:clamp(4rem,8vw,7rem) 0;position:relative}
 @keyframes draw{to{stroke-dashoffset:0}}
 .ok h3{font-size:2rem}.ok p{color:var(--grey);max-width:44ch}
 .form.sent .fbody{display:none}
-.card-c{background:var(--ink-2);border:1px solid #2a2e32;border-radius:var(--r);overflow:hidden}
-.card-c figure{margin:0;aspect-ratio:4/4.2;position:relative;background:#222}
-.card-c figure img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.card-c{background:var(--ink-2);border:1px solid #2a2e32;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card-c figure{margin:0;flex:1 1 auto;min-height:200px;position:relative;background:#222}
+.card-c figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
 .card-c figure figcaption{position:absolute;left:0;bottom:0;background:var(--y);color:var(--ink);font-weight:700;font-size:.88rem;padding:.4rem .9rem;border-top-right-radius:var(--r)}
 .card-c ul{list-style:none;margin:0;padding:1.2rem 1.4rem 1.4rem;display:grid;gap:.2rem}
 .card-c li a,.card-c li div{display:flex;gap:.9rem;align-items:center;padding:.7rem 0;text-decoration:none;border-bottom:1px solid #2a2e32}
@@ -357,13 +357,13 @@ footer .fc .ico svg{width:19px;height:19px}
   .nav nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:2px solid var(--ink);padding:.5rem 1.25rem 1.2rem;margin:0}
   .nav nav.open a{padding:1rem .4rem;border-bottom:1px solid var(--line);font-size:1.1rem}
   .nav nav.open .btn{margin:1rem 0 0}
-  .hero .wrap,.hist .wrap,.world .wrap,.certs .wrap,.faq .wrap,.contact .wrap{grid-template-columns:1fr}
+  .hero .wrap,.hist .wrap,.world .wrap,.certs .wrap,.faq .wrap,.cgrid{grid-template-columns:1fr}
   .hero-media{max-width:480px;aspect-ratio:4/4.4;margin-right:24px}
   .statband .wrap{grid-template-columns:repeat(2,1fr);row-gap:2rem}
   .bran{grid-template-columns:repeat(2,1fr)}
   .show{grid-template-columns:1fr}.stage{display:none}
   .prow .thumb{display:block;margin-top:.9rem;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--ink-2)}.prow .thumb img{width:100%;height:100%;object-fit:cover}
-  .card-c{display:grid;grid-template-columns:1fr 1fr}.card-c figure{aspect-ratio:auto;min-height:100%}
+  .card-c{display:grid;grid-template-columns:1fr 1fr}.card-c figure{min-height:100%}
   footer .cols{grid-template-columns:1fr 1fr}.fab{display:block}
 }
 @media (max-width:640px){
@@ -375,7 +375,7 @@ footer .fc .ico svg{width:19px;height:19px}
   .hstep .n{top:0;left:-74px}
   .bran,.grid2{grid-template-columns:1fr}
   .prow{padding:1rem .7rem}.prow .more>div{padding-left:0}
-  .card-c{grid-template-columns:1fr}.card-c figure{aspect-ratio:4/3}
+  .card-c{grid-template-columns:1fr}.card-c figure{aspect-ratio:4/3;min-height:0}
   footer .cols{grid-template-columns:1fr}
   .stamp{width:96px;height:96px;right:-10px}.stamp strong{font-size:1.6rem}
   .fnav .btn{flex:1}
@@ -569,10 +569,12 @@ footer .fc .ico svg{width:19px;height:19px}
 <section class="contact dark" id="kontakt">
   <canvas class="dust" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div>
+    <div class="chead">
       <span class="eyebrow"><b>09</b>Anfrage</span>
       <h2>Lassen Sie uns <span class="hl">sprechen.</span></h2>
       <p class="intro">Drei kurze Schritte – Ihre Anfrage geht direkt an das Team der Teguma GmbH in Halberstadt.</p>
+    </div>
+    <div class="cgrid">
       <form class="form" id="form" novalidate aria-label="Anfrage an die Teguma GmbH">
         <div class="fbody">
           <div class="segs" id="segs">
@@ -621,7 +623,6 @@ footer .fc .ico svg{width:19px;height:19px}
         </div>
         <noscript><p class="ferr">Bitte aktivieren Sie JavaScript oder rufen Sie uns an: +49 (0) 3941 / 24203.</p></noscript>
       </form>
-    </div>
     <aside class="card-c rv rv-r" aria-label="Kontaktdaten">
       <figure><img loading="lazy" src="../assets/teguma-beratung.webp" alt="Persönliche Beratung durch das Teguma Team" width="531" height="760" /><figcaption>Persönliche Beratung</figcaption></figure>
       <ul>
@@ -630,6 +631,7 @@ footer .fc .ico svg{width:19px;height:19px}
         <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Bleichstra%C3%9Fe+2,+38820+Halberstadt" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Standort</small><b>Bleichstraße 2, 38820 Halberstadt</b></span></a></li>
       </ul>
     </aside>
+    </div>
   </div>
 </section>
 </main>
@@ -745,9 +747,9 @@ footer .fc .ico svg{width:19px;height:19px}
   addRv('.head > div','rv-l'); addRv('.head > p','rv-r');
   addRv('.statband .s','rv-z'); addRv('.bran > div'); addRv('.hstep'); addRv('.mile li','rv-r');
   addRv('.hist .wrap > div:last-child > :not(ul)','rv-r'); addRv('.world .wrap > div > *'); addRv('.certs .wrap > div:first-child > *'); addRv('.faq .side > *'); addRv('.qa','rv-r');
-  addRv('.contact .wrap > div > :not(form)'); addRv('.form','rv-z'); addRv('footer .cols > div');
+  addRv('.contact .chead > *'); addRv('.form','rv-z'); addRv('footer .cols > div');
   stagger('.statband .wrap',.12); stagger('.bran',.1); stagger('.hsteps',.15); stagger('.mile',.1); stagger('.hist .wrap > div:last-child',.08);
-  stagger('.world .wrap > div',.1); stagger('.certs .wrap > div:first-child',.08); stagger('.faq .side',.08); stagger('#faqL',.08); stagger('.contact .wrap > div',.1); stagger('footer .cols',.1);
+  stagger('.world .wrap > div',.1); stagger('.certs .wrap > div:first-child',.08); stagger('.faq .side',.08); stagger('#faqL',.08); stagger('.contact .chead',.1); stagger('footer .cols',.1);
   $$('.statband strong, .head h2').forEach(function(e){ e.classList.add('clipin'); });
   function fmt(n,plain){ return plain?String(n):n.toLocaleString('de-DE'); }
   function count(el){ var to=+el.getAttribute('data-count'), fr=+(el.getAttribute('data-from')||0), plain=el.hasAttribute('data-plain');
