@@ -244,6 +244,49 @@ section{padding:clamp(3.5rem,7vw,6.5rem) 0}
 .area h2{font-size:clamp(2rem,4.2vw,3rem);margin:.9rem 0 1.2rem}
 .area p{color:#cfcfc9;margin-bottom:1.6rem}
 
+/* zertifikate */
+.certs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.certs h2{font-size:clamp(2rem,4.2vw,3rem);margin:.9rem 0 1.2rem}
+.certs p{color:var(--grey);margin-bottom:1.6rem}
+.ctags{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+.ctags span{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:.35rem .95rem;font-weight:700;font-size:.92rem}
+.ctags span:first-child{background:var(--y);border-color:var(--y)}
+.certs .cta{display:flex;flex-wrap:wrap;gap:1rem}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}
+.doc{display:block;background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;box-shadow:0 30px 50px -34px rgba(0,0,0,.5);transition:transform .45s var(--ease),box-shadow .45s}
+.doc:nth-child(2){margin-top:2.6rem}
+.doc:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 40px 60px -30px rgba(0,0,0,.55)}
+.doc .stripe{height:12px;background:repeating-linear-gradient(-45deg,var(--y) 0 12px,var(--ink) 12px 24px)}
+.doc figure{margin:0;aspect-ratio:1/1.41;overflow:hidden;background:#f3f1ec}
+.doc figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.doc:hover figure img{transform:scale(1.04)}
+.doc .lbl{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.8rem 1rem;font-weight:700;font-size:.95rem}
+.doc .lbl i{font-style:normal;background:var(--ink);color:var(--y);border-radius:6px;padding:.05rem .5rem;font-family:var(--fh);letter-spacing:.06em}
+.doc .lbl svg{width:20px;height:20px;transition:transform .3s var(--ease)}
+.doc:hover .lbl svg{transform:translate(3px,-3px)}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.faq .side h2{font-size:clamp(2rem,4.2vw,3rem);margin:.9rem 0 1.2rem}
+.faq .side>p{color:#c4c4be;margin-bottom:1.8rem}
+.ask{background:var(--ink-2);border:1px solid #2a2e32;border-radius:var(--r);overflow:hidden}
+.ask .stripe{height:12px;background:repeating-linear-gradient(-45deg,var(--y) 0 12px,var(--ink) 12px 24px)}
+.ask .in{padding:1.3rem 1.4rem;display:grid;gap:.9rem}
+.ask h3{font-size:1.2rem;color:var(--y);letter-spacing:.06em}
+.qas{display:grid;gap:.9rem}
+.qa{background:var(--ink-2);border:1px solid #2a2e32;border-radius:var(--r);transition:border-color .3s,background-color .3s}
+.qa.open{border-color:var(--y);background:#1f2225}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:0;color:#fff;font:inherit;font-weight:700;font-size:1.08rem;text-align:left;padding:1.15rem 1.3rem;cursor:pointer}
+.qa .pm{width:40px;height:40px;flex:none;border-radius:50%;background:rgba(255,204,1,.14);position:relative;transition:background-color .3s,transform .45s var(--ease)}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;border-radius:2px;background:var(--y);translate:-50% -50%}
+.qa .pm::after{rotate:90deg}
+.qa.open .pm{background:var(--y);transform:rotate(135deg)}
+.qa.open .pm::before,.qa.open .pm::after{background:var(--ink)}
+.qa .an{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.qa.open .an{grid-template-rows:1fr}
+.qa .an>div{overflow:hidden}
+.qa .an p{padding:0 1.3rem 1.3rem;color:#c4c4be;line-height:1.65}
+
 /* cta band */
 .band{background:var(--y);padding:clamp(2.5rem,5vw,4rem) 0}
 .band .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center}
@@ -358,7 +401,7 @@ footer .cl a,footer .cl b{font-weight:600;font-size:.98rem}
   .nav nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--concrete);border-bottom:1px solid var(--line);padding:.5rem 1.25rem 1.2rem;margin:0}
   .nav nav.open a{padding:1rem 0;border-bottom:1px solid var(--line);font-size:1.1rem}
   .nav nav.open a.btn{margin-top:1rem;border-bottom:0}
-  .about .wrap,.area .wrap,.contact .wrap{grid-template-columns:1fr}
+  .about .wrap,.area .wrap,.contact .wrap,.certs .wrap,.faq .wrap{grid-template-columns:1fr}
   .cards{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:repeat(2,1fr)}
   .stats .wrap{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid #2a2e32}
   .hero-dark .bg{left:0;width:100%;-webkit-mask-image:none;mask-image:none;background-position:center 60%}.hero-dark::after{background:rgba(11,12,13,.82)}
@@ -375,6 +418,7 @@ footer .cl a,footer .cl b{font-weight:600;font-size:.98rem}
   footer .wrap{grid-template-columns:1fr}
   .tl{padding-left:70px}.tl-line{left:24px}.tl-step{grid-template-columns:1fr}.tl-step .n{left:-70px;width:52px;height:52px;font-size:1.3rem}
   .fnav .btn{min-width:0}.fnav .next{flex:1;min-width:0}
+  .docs{gap:.9rem}.doc:nth-child(2){margin-top:1.4rem}.doc .lbl{font-size:.82rem;padding:.6rem .7rem}
   .facts li{flex-direction:column;gap:.2rem}
   .pin-head{flex-direction:column;align-items:flex-start}
   .js .rv.rv-l{transform:translateX(-32px)}.js .rv.rv-r{transform:translateX(32px)}
@@ -405,7 +449,8 @@ footer .cl a,footer .cl b{font-weight:600;font-size:.98rem}
       <a href="#produkte">Produkte</a>
       <a href="#einblicke">Einblicke</a>
       <a href="#ablauf">Ablauf</a>
-      <a href="https://teguma.de/zertifikate/">Zertifikate</a>
+      <a href="#zertifikate">Zertifikate</a>
+      <a href="#faq">FAQ</a>
       <a href="#kontakt" class="btn btn--y" style="min-height:48px;padding:.6rem 1.3rem">Anfrage senden</a>
     </nav>
   </div>
@@ -538,6 +583,47 @@ footer .cl a,footer .cl b{font-weight:600;font-size:.98rem}
       <h2>Aus Halberstadt in über 25 Länder</h2>
       <p>Unsere Gummiprodukte sind in Industrie, Schienenfahrzeugbau, Elektrotechnik sowie Kehr- und Reinigungstechnik im Einsatz – in Deutschland und international. Sprechen Sie uns an, wir liefern auch zu Ihnen.</p>
       <a class="btn btn--y" href="#kontakt">Anfrage senden</a>
+    </div>
+  </div>
+</section>
+
+<!-- ZERTIFIKATE -->
+<section class="certs fxs" id="zertifikate">
+  <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="ctext">
+      <span class="kicker">Qualität &amp; Normen</span>
+      <h2>Zertifiziert nach ISO 9001:2015</h2>
+      <p>Maßgebliche Normen für unsere Produkte sind unter anderem der Brandschutz im Schienenfahrzeugbau, das Brandverhalten von Baustoffen und die Toleranzklassen für Formteile.</p>
+      <div class="ctags"><span>ISO 9001:2015</span><span>DIN EN 45545-2</span><span>DIN 5510-2</span><span>DIN 4102</span><span>DIN ISO 3302-1 · M1–M4</span></div>
+      <div class="cta"><a class="btn btn--y" href="https://teguma.de/zertifikate/">Alle Zertifikate</a><a class="btn btn--ghost" href="#kontakt">Anfrage senden</a></div>
+    </div>
+    <div class="docs">
+      <a class="doc" href="https://teguma.de/wp-content/uploads/2025/03/Teguma-Zertifikat-in-deutscher-Sprache-PDF_0001_page-0001.jpg" target="_blank" rel="noopener"><div class="stripe" aria-hidden="true"></div><figure><img loading="lazy" src="https://teguma.de/wp-content/uploads/2025/03/Teguma-Zertifikat-in-deutscher-Sprache-PDF_0001_page-0001.jpg" alt="Teguma ISO 9001:2015 Zertifikat auf Deutsch" /></figure><span class="lbl"><span><i>DE</i> Zertifikat</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <a class="doc" href="https://teguma.de/wp-content/uploads/2025/03/Teguma-Zertifikat-in-englischer-Sprache-PDF_0001_page-0001.jpg" target="_blank" rel="noopener"><div class="stripe" aria-hidden="true"></div><figure><img loading="lazy" src="https://teguma.de/wp-content/uploads/2025/03/Teguma-Zertifikat-in-englischer-Sprache-PDF_0001_page-0001.jpg" alt="Teguma ISO 9001:2015 Zertifikat auf Englisch" /></figure><span class="lbl"><span><i>EN</i> Certificate</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq dark" id="faq">
+  <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="side">
+      <span class="kicker">Häufige Fragen</span>
+      <h2>Ihre Fragen, unsere Antworten</h2>
+      <p>Ihre Frage ist nicht dabei? Wir beraten Sie gern persönlich.</p>
+      <div class="ask"><div class="stripe" aria-hidden="true"></div><div class="in"><h3>Direkt sprechen</h3><ul class="cl">
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><small>Telefon</small><a href="tel:+49394124203">+49 (0) 3941 / 24203</a></span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>E-Mail</small><a href="mailto:info@teguma.de">info@teguma.de</a></span></li>
+      </ul></div></div>
+    </div>
+    <div class="qas" id="faqL">
+      <div class="qa open"><button aria-expanded="true">Welche Produkte bietet Teguma an?<span class="pm" aria-hidden="true"></span></button><div class="an"><div><p>Wir fertigen Dichtungen, Zuschnitte, Formteile und weitere Gummiprodukte für zahlreiche Branchen – von der Industrie bis zum Schienenfahrzeugbau.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Wie lange dauert die Lieferung?<span class="pm" aria-hidden="true"></span></button><div class="an"><div><p>Die Lieferzeit beträgt in der Regel 1 bis 6 Wochen – abhängig von Auftrag und Anforderungen.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Fertigen Sie auch nach Kundenwunsch?<span class="pm" aria-hidden="true"></span></button><div class="an"><div><p>Ja. Wir fertigen nach Ihrer Zeichnung, Ihrem Muster oder Ihrer technischen Spezifikation – in kleinen wie in großen Stückzahlen.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Welche Qualitätsstandards erfüllen Ihre Produkte?<span class="pm" aria-hidden="true"></span></button><div class="an"><div><p>Wir verfügen über mehr als 200 eigene Gummimischungen auf Basis von EPDM, NBR, SBR, Silikon, FKM und Naturkautschuk. Maßgebliche Normen sind u. a. DIN EN 45545-2, DIN 5510-2, DIN 4102 und DIN ISO 3302-1 (Toleranzklassen M1–M4).</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Ist Teguma zertifiziert?<span class="pm" aria-hidden="true"></span></button><div class="an"><div><p>Ja, wir sind nach ISO 9001:2015 zertifiziert. Die Zertifikate finden Sie oben auf dieser Seite – auf Deutsch und Englisch.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -725,6 +811,11 @@ footer .cl a,footer .cl b{font-weight:600;font-size:.98rem}
   addRv('.band h2','rv-l'); addRv('.band .cta','rv-r');
   addRv('.stat','rv-z'); addRv('.cards > .card, .why > div','rv-u'); addRv('.tl-step','rv-r');
   addRv('footer .wrap > div, footer .legal');
+  explode('.certs .ctext','rv-l',0.08); addRv('.doc','rv-u'); $$('.doc').forEach(function(d,i){ d.style.setProperty('--d',(i*.15)+'s'); });
+  explode('.faq .side','rv-l',0.08); addRv('.qa','rv-r'); $$('.qa').forEach(function(q,i){ q.style.setProperty('--d',(i*.08).toFixed(2)+'s'); });
+  $$('#faqL .qa').forEach(function(q){ $('button',q).addEventListener('click',function(){ var was=q.classList.contains('open');
+    $$('#faqL .qa').forEach(function(o){ o.classList.remove('open'); $('button',o).setAttribute('aria-expanded','false'); });
+    if(!was){ q.classList.add('open'); this.setAttribute('aria-expanded','true'); } }); });
   [['.cards',3],['.why',4],['footer .wrap',4],['.stats .wrap',4],['.facts',4]].forEach(function(g){
     $$(g[0]).forEach(function(par){ var i=0; Array.prototype.forEach.call(par.children,function(c){ if(!c.classList.contains('rv')) return; c.style.setProperty('--d',((i%g[1])*0.12).toFixed(2)+'s'); i++; }); });
   });
