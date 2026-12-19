@@ -181,16 +181,23 @@ section{padding:clamp(4.5rem,9vw,8rem) 0;position:relative}
 .story .steps-s{height:300vh}
 .story .btn{margin-top:1.8rem;align-self:flex-start}
 
-/* ablauf: stapelkarten */
-.stack{display:grid;gap:1.4rem}
-.scard{position:sticky;top:calc(110px + var(--i) * 22px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;background:var(--white);border:1px solid var(--line);border-radius:32px;padding:clamp(1.4rem,3vw,2.4rem);box-shadow:0 -20px 40px -34px rgba(0,0,0,.4);transform-origin:center top;will-change:transform}
-.scard>*{min-width:0}
-.scard .step{font-family:var(--fm);font-size:.8rem;letter-spacing:.08em;color:var(--mute)}
-.scard h3{font-size:clamp(1.72rem,3.44vw,2.58rem);margin:.6rem 0 1rem}
-.scard p{color:var(--mute);font-size:1.08rem;max-width:46ch}
-.scard figure{margin:0;aspect-ratio:16/11;border-radius:20px;overflow:hidden;background:var(--sand)}
-.scard figure img{width:100%;height:100%;object-fit:cover}
-.scard .big{font-family:var(--fs);font-size:clamp(3.44rem,7.74vw,6.02rem);line-height:.8;color:var(--sand-2);float:right;margin-left:1rem}
+/* ablauf: karten mit pfeilen */
+.c-row{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:stretch}
+.c-row>*{min-width:0}
+.c-card{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:1.8rem 1.6rem;position:relative;overflow:hidden;transition:opacity 1s var(--ease),transform .5s var(--ease),filter 1s var(--ease),box-shadow .5s}
+.c-card:hover,.js .c-card.rv.shown:hover{transform:translateY(-6px);box-shadow:0 30px 50px -34px rgba(0,0,0,.45);transition:transform .5s var(--ease),box-shadow .5s}
+.c-card .big{font-family:var(--fs);font-weight:700;font-size:6.5rem;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--sand-2);position:absolute;right:1rem;top:1rem;transition:-webkit-text-stroke-color .4s,color .4s}
+.c-card:hover .big{color:var(--y);-webkit-text-stroke-color:var(--y)}
+.c-card .ic{width:58px;height:58px;border-radius:18px;background:var(--y-soft);display:grid;place-items:center;margin-bottom:3.2rem}
+.c-card .ic svg{width:28px;height:28px}
+.c-card h3{font-size:1.6rem;margin-bottom:.5rem}
+.c-card p{color:var(--mute);font-size:1rem;line-height:1.6}
+.c-card .meta{margin-top:1.2rem;display:inline-block;font-family:var(--fs);font-weight:500;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;background:var(--paper);border-radius:999px;padding:.25rem .7rem}
+.c-arrow{display:grid;place-items:center}
+.c-arrow svg{width:70px;height:24px;overflow:visible}
+.c-arrow path{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 6;animation:cdash 1.2s linear infinite}
+.c-arrow .hd{stroke-dasharray:none;animation:none}
+@keyframes cdash{to{stroke-dashoffset:-20}}
 
 /* zertifikate */
 .certs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
@@ -307,6 +314,7 @@ footer .fc svg{width:18px;height:18px;color:var(--y);flex:none;margin-top:.25rem
   .vis{max-width:560px;aspect-ratio:4/3.6}
   .nums .wrap{grid-template-columns:repeat(2,1fr)}
   .bento{grid-template-columns:repeat(2,1fr)}
+  .c-row{grid-template-columns:1fr;gap:0}.c-arrow{height:56px}.c-arrow svg{transform:rotate(90deg);width:46px}
   .side{grid-template-columns:1fr 1fr;align-items:start}.person{aspect-ratio:4/3.4}
   .fwrap{grid-template-columns:1fr 1fr}.fab{display:block}
   .story .stick{position:relative;height:auto;grid-template-columns:1fr;padding:clamp(4.5rem,9vw,7rem) 0}
@@ -326,7 +334,7 @@ footer .fc svg{width:18px;height:18px;color:var(--y);flex:none;margin-top:.25rem
   .nums .wrap{gap:.8rem}.num{padding:1.2rem 1rem}.num .odo{font-size:2.2rem}
   .bento{grid-template-columns:1fr;grid-auto-rows:minmax(300px,auto)}
   .pc.big,.pc.wide{grid-column:auto;grid-row:auto}
-  .scard{grid-template-columns:1fr;top:calc(90px + var(--i) * 14px)}.scard figure{order:-1}
+  .c-card .big{font-size:5rem}
   .cdeck{height:clamp(300px,90vw,420px)}
   .fields{grid-template-columns:1fr}
   .side{grid-template-columns:1fr}
@@ -462,11 +470,13 @@ footer .fc svg{width:18px;height:18px;color:var(--y);flex:none;margin-top:.25rem
 <!-- ABLAUF -->
 <section id="ablauf">
   <div class="wrap">
-    <div class="sh rv"><span class="label">Ablauf</span><h2>Von der Anfrage <em>zum Bauteil.</em></h2></div>
-    <div class="stack" id="stack">
-      <article class="scard" style="--i:0"><div><span class="big" aria-hidden="true">01</span><span class="step">Schritt 01</span><h3>Planung</h3><p>Wir prüfen Ihre Zeichnung, Ihr Muster oder Ihre Spezifikation und wählen aus über 200 Mischungen den passenden Werkstoff.</p></div><figure><img loading="lazy" src="https://teguma.de/wp-content/uploads/2026/03/Materialauswahl-und-Planung-fur-Gummiprodukte-3.png" alt="Materialauswahl und Planung" /></figure></article>
-      <article class="scard" style="--i:1"><div><span class="big" aria-hidden="true">02</span><span class="step">Schritt 02</span><h3>Produktion</h3><p>Gefertigt in Halberstadt – in kleinen wie großen Stückzahlen und geprüft nach anerkannten Normen wie DIN ISO 3302-1.</p></div><figure><img loading="lazy" src="https://teguma.de/wp-content/uploads/2026/03/Qualitatskontrolle-bei-der-Produktion-von-Gummiprodukten-3.png" alt="Qualitätskontrolle in der Produktion" /></figure></article>
-      <article class="scard" style="--i:2"><div><span class="big" aria-hidden="true">03</span><span class="step">Schritt 03</span><h3>Lieferung</h3><p>Termingerecht und zuverlässig – in der Regel innerhalb von 1 bis 6 Wochen, abhängig von Auftrag und Anforderungen.</p></div><figure><img loading="lazy" src="https://teguma.de/wp-content/uploads/2026/03/2150913773-min-3.png" alt="Lieferung der Gummiprodukte" /></figure></article>
+    <div class="sh rv"><span class="label">Ablauf</span><h2>So entsteht <em>Ihr Bauteil.</em></h2></div>
+    <div class="c-row">
+      <div class="c-card rv"><span class="big" aria-hidden="true">1</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h6"/></svg></span><h3>Planung</h3><p>Zeichnung, Muster oder Spezifikation prüfen und den passenden Werkstoff wählen.</p><span class="meta">200+ Mischungen</span></div>
+      <div class="c-arrow" aria-hidden="true"><svg viewBox="0 0 70 24"><path d="M2 12H64"/><path class="hd" d="M58 5l8 7-8 7"/></svg></div>
+      <div class="c-card rv" style="--d:.15s"><span class="big" aria-hidden="true">2</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><h3>Produktion</h3><p>Fertigung in Halberstadt – geprüft nach anerkannten Normen.</p><span class="meta">DIN ISO 3302-1</span></div>
+      <div class="c-arrow" aria-hidden="true"><svg viewBox="0 0 70 24"><path d="M2 12H64"/><path class="hd" d="M58 5l8 7-8 7"/></svg></div>
+      <div class="c-card rv" style="--d:.3s"><span class="big" aria-hidden="true">3</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="13" height="10"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><h3>Lieferung</h3><p>Termingerecht und zuverlässig zu Ihnen – in Deutschland und international.</p><span class="meta">1–6 Wochen</span></div>
     </div>
   </div>
 </section>
@@ -652,7 +662,7 @@ footer .fc svg{width:18px;height:18px;color:var(--y);flex:none;margin-top:.25rem
   /* Header, Fortschritt, Parallax, Story, Stapel */
   var hdr=$('#hdr'), bar=$('#bar'), visImg=$('#visImg'), vis=$('#vis');
   var storyIn=$('#storyIn'), arts=$$('#chap article'), frames=$$('.sframe img'), dots=$$('.dots i b'), yrs=['1854','200+','Heute'], curS=0;
-  var cards=$$('.scard'), ticking=false;
+  var ticking=false;
   function storyMode(){ return innerWidth>1080 && !reduce; }
   function onScroll(){ var y=scrollY, h=document.documentElement.scrollHeight-innerHeight;
     bar.style.transform='scaleX('+(h>0?y/h:0)+')'; hdr.classList.toggle('is-stuck',y>30);
@@ -660,8 +670,6 @@ footer .fc svg{width:18px;height:18px;color:var(--y);flex:none;margin-top:.25rem
     if(storyMode()){ var sr=storyIn.getBoundingClientRect(), total=storyIn.offsetHeight-innerHeight, p=Math.max(0,Math.min(.9999,-sr.top/total)), idx=Math.floor(p*3);
       dots.forEach(function(d,k){ d.style.transform='scaleX('+Math.max(0,Math.min(1,p*3-k))+')'; });
       if(idx!==curS){ curS=idx; arts.forEach(function(a,k){ a.classList.toggle('on',k===idx); }); frames.forEach(function(f,k){ f.classList.toggle('on',k===idx); }); $('#syr').innerHTML='<small>Kapitel 0'+(idx+1)+'</small>'+yrs[idx]; } }
-    if(!reduce) cards.forEach(function(c,k){ var nx=cards[k+1]; if(!nx){ c.style.transform=''; return; } var a=c.getBoundingClientRect(), b=nx.getBoundingClientRect();
-      var ov=Math.max(0,Math.min(1,(a.bottom-b.top)/a.height)); c.style.transform='scale('+(1-ov*.06)+')'; c.style.filter='brightness('+(1-ov*.12)+')'; });
     ticking=false; }
   addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(onScroll); } },{passive:true});
   addEventListener('resize',onScroll);
